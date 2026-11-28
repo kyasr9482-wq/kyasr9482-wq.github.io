@@ -10,12 +10,12 @@
 <meta property="og:title" content="Khaled Yasser — تصميم عروض وموشن جرافيك">
 <meta property="og:description" content="عروض PowerPoint، فيديوهات شرح متحركة، مونتاج فيديوهات، تصميم لوجوهات، أبحاث وملخصات، ومواقع بسيطة.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/energy-bolt.jpg?v=13">
-<link rel="icon" href="assets/energy-bolt.jpg?v=13">
+<meta property="og:image" content="assets/energy-bolt.jpg?v=14">
+<link rel="icon" href="assets/energy-bolt.jpg?v=14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <main class="wrap">
@@ -30,7 +30,7 @@
       <a class="cta" href="https://wa.me/201277324517">كلمني على واتساب</a>
     </div>
     <div class="hero-media">
-      <img src="assets/energy-bolt.jpg?v=13" alt="رسم برق من فيديو الطاقة">
+      <img src="assets/energy-bolt.jpg?v=14" alt="رسم برق من فيديو الطاقة">
     </div>
   </section>
 
@@ -87,10 +87,10 @@
     <h2 class="sec-title">نماذج شعارات</h2>
     <p class="lead">أربع نماذج بأربع أفكار مختلفة: براند كافيه، ستوديو تصميم، عيادة، واسم شخصي. كل واحد بلوحة ألوان وخط مختلف، عشان تشوف المدى اللي بيشتغل فيه الشعار.</p>
     <div class="logos">
-      <img src="assets/logo-nour.jpg?v=13" alt="نموذج شعار كافيه: NOUR">
-      <img src="assets/logo-atlas.jpg?v=13" alt="نموذج شعار ستوديو تصميم: ATLAS">
-      <img src="assets/logo-sage.jpg?v=13" alt="نموذج شعار عيادة: sage">
-      <img src="assets/logo-khaled.jpg?v=13" alt="نموذج شعار شخصي: Khaled Yasser">
+      <img src="assets/logo-nour.jpg?v=14" alt="نموذج شعار كافيه: NOUR">
+      <img src="assets/logo-atlas.jpg?v=14" alt="نموذج شعار ستوديو تصميم: ATLAS">
+      <img src="assets/logo-sage.jpg?v=14" alt="نموذج شعار عيادة: sage">
+      <img src="assets/logo-khaled.jpg?v=14" alt="نموذج شعار شخصي: Khaled Yasser">
     </div>
     <p class="note">الشعار بيجي بملفات جاهزة للسوشيال ميديا والطباعة، ونسخة بلون واحد تشتغل على أي خلفية.</p>
   </section>
@@ -100,15 +100,15 @@
     <h2 class="sec-title light">عينة شغل</h2>
 
     <div class="player">
-      <video controls playsinline preload="metadata" poster="assets/pres-poster.jpg?v=13" src="assets/pres.mp4?v=13">
-        متصفحك مش بيدعم الفيديو. <a href="assets/pres.mp4?v=13">حمّل الفيديو</a>.
+      <video controls playsinline preload="metadata" poster="assets/pres-poster.jpg?v=14" src="assets/pres.mp4?v=14">
+        متصفحك مش بيدعم الفيديو. <a href="assets/pres.mp4?v=14">حمّل الفيديو</a>.
       </video>
     </div>
 
     <div class="stills">
-      <img src="assets/pres-slide-1.jpg?v=13" alt="سلايد: ENERGY، غلاف العرض">
-      <img src="assets/pres-slide-2.jpg?v=13" alt="سلايد: 10% من الطاقة بتضيع">
-      <img src="assets/pres-slide-3.jpg?v=13" alt="سلايد: Energy is never lost">
+      <img src="assets/pres-slide-1.jpg?v=14" alt="سلايد: ENERGY، غلاف العرض">
+      <img src="assets/pres-slide-2.jpg?v=14" alt="سلايد: 10% من الطاقة بتضيع">
+      <img src="assets/pres-slide-3.jpg?v=14" alt="سلايد: Energy is never lost">
     </div>
 
     <dl class="specs">
@@ -267,6 +267,31 @@
     msg.hidden = !text;
   }
 
+  function celebrate(v) {
+    var old = document.getElementById('party'); if (old) old.remove();
+    var o = document.createElement('div'); o.id = 'party'; o.className = 'party';
+    var big = v === 100;
+    o.innerHTML = '<canvas class="party-cv"></canvas><div class="party-card"><div class="party-emoji">' + (big ? '\ud83c\udfc6' : '\ud83c\udf89') + '</div><div class="party-big">\u0645\u0628\u0631\u0648\u0643!</div><div class="party-pct"><span id="party-n">0</span>%</div><div class="party-sub">' + (big ? '\u0643\u0633\u0628\u062a \u0627\u0644\u062c\u0627\u064a\u0632\u0629 \u0627\u0644\u0643\u0628\u064a\u0631\u0629! \u062e\u062f\u0645\u0629 \u0628\u0628\u0644\u0627\u0634' : '\u062e\u0635\u0645 \u0639\u0644\u0649 \u062e\u062f\u0645\u0629 \u0645\u0646 \u062e\u062f\u0645\u0627\u062a\u064a') + '</div><button type="button" class="party-ok">\u062a\u0645\u0627\u0645</button></div>';
+    document.body.appendChild(o);
+    var cv = o.querySelector('canvas'), cx = cv.getContext('2d');
+    function fit() { cv.width = innerWidth; cv.height = innerHeight; } fit();
+    var cols = ['#c8f560','#f7f3ea','#ffcf3d','#ff6b6b','#5ad1ff','#b48cff'];
+    var ps = [], N = big ? 260 : 160;
+    for (var i = 0; i < N; i++) ps.push({x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.6, w: 6 + Math.random() * 8, h: 8 + Math.random() * 10, c: cols[i % cols.length], vy: 2 + Math.random() * 4, vx: (Math.random() - 0.5) * 3, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3});
+    var n = o.querySelector('#party-n'), t0 = performance.now(), alive = true;
+    function close() { alive = false; o.remove(); }
+    o.querySelector('.party-ok').addEventListener('click', close);
+    o.addEventListener('click', function (e) { if (e.target === o) close(); });
+    (function loop(now) {
+      if (!alive) return;
+      var k = Math.min(1, (now - t0) / 900); n.textContent = Math.round(v * (1 - Math.pow(1 - k, 3)));
+      cx.clearRect(0, 0, cv.width, cv.height);
+      ps.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > cv.height + 20 && now - t0 < 5000) { p.y = -20; p.x = Math.random() * cv.width; }
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); });
+      if (now - t0 < 9000) requestAnimationFrame(loop);
+    })(t0);
+  }
+
   function show(idx, code) {
     var v = VALS[idx];
     pctEl.textContent = '\u0645\u0628\u0631\u0648\u0643! \u062e\u0635\u0645 ' + v + '%';
@@ -274,6 +299,7 @@
     claim.href = 'https://wa.me/201277324517?text=' + encodeURIComponent('\u0639\u0627\u064a\u0632 \u0623\u0633\u062a\u062e\u062f\u0645 \u062e\u0635\u0645 \u0639\u062c\u0644\u0629 \u0627\u0644\u062d\u0638: ' + v + '% \u2014 \u0643\u0648\u062f ' + code);
     box.hidden = false;
     form.hidden = true;
+    celebrate(v);
   }
 
   function spinTo(idx, code) {

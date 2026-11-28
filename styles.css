@@ -554,3 +554,15 @@ a { color: inherit; }
 .wheel-msg[hidden] { display: none; }
 .wheel-ask { margin: 12px 0 0; font-size: 13px; color: rgba(247, 243, 234, 0.6); }
 .wheel-ask a { color: var(--lime); }
+
+.party{position:fixed;inset:0;z-index:999;background:rgba(10,10,12,.82);display:flex;align-items:center;justify-content:center;animation:pfade .3s ease}
+.party-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.party-card{position:relative;text-align:center;padding:32px 28px;color:#f7f3ea;animation:ppop .7s cubic-bezier(.2,1.6,.4,1)}
+.party-emoji{font-size:72px;animation:pbounce 1s ease infinite}
+.party-big{font-size:clamp(56px,16vw,120px);font-weight:900;color:#c8f560;line-height:1.1;text-shadow:0 0 40px rgba(200,245,96,.5)}
+.party-pct{font-size:clamp(48px,13vw,96px);font-weight:800;font-family:Inter,system-ui,sans-serif;direction:ltr}
+.party-sub{font-size:20px;margin-top:6px;opacity:.85}
+.party-ok{margin-top:26px;border:0;border-radius:999px;background:#c8f560;color:#111;font:inherit;font-weight:700;font-size:18px;padding:12px 40px;cursor:pointer}
+@keyframes pfade{from{opacity:0}to{opacity:1}}
+@keyframes ppop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pbounce{50%{transform:translateY(-12px) rotate(8deg)}}
