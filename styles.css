@@ -256,16 +256,20 @@ a { color: inherit; }
 }
 
 .player {
-  margin-top: 20px;
-  border-radius: 18px;
+  margin: 22px auto 0;
+  max-width: 340px;
+  border-radius: 24px;
   overflow: hidden;
   background: #000;
+  border: 1px solid rgba(205, 245, 100, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 
 .player video {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
 }
 
 .stills {
@@ -398,4 +402,5 @@ a { color: inherit; }
   .sample { padding: 36px; border-radius: 32px; }
   .contact { padding: 36px; border-radius: 32px; }
   .specs { grid-template-columns: repeat(4, 1fr); }
+  .player { max-width: 400px; }
 }
