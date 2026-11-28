@@ -530,3 +530,27 @@ a { color: inherit; }
   .wheel-sec { padding: 36px; border-radius: 32px; }
   .wheel-stage { max-width: 380px; }
 }
+
+.wheel-form { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.wheel-form[hidden] { display: none; }
+.wheel-input {
+  width: 100%;
+  max-width: 260px;
+  text-align: center;
+  font: 700 18px/1 inherit;
+  font-family: 'Cairo', system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: rgba(247, 243, 234, 0.07);
+  border: 1px solid rgba(247, 243, 234, 0.22);
+  border-radius: 999px;
+  padding: 13px 16px;
+}
+.wheel-input::placeholder { color: rgba(247, 243, 234, 0.35); }
+.wheel-input:focus { outline: 2px solid var(--lime); outline-offset: 2px; }
+.wheel-form .wheel-btn { margin-top: 0; }
+.wheel-msg { margin: 12px 0 0; font-size: 13.5px; color: #ff9a92; }
+.wheel-msg[hidden] { display: none; }
+.wheel-ask { margin: 12px 0 0; font-size: 13px; color: rgba(247, 243, 234, 0.6); }
+.wheel-ask a { color: var(--lime); }

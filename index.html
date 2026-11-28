@@ -10,12 +10,12 @@
 <meta property="og:title" content="Khaled Yasser — تصميم عروض وموشن جرافيك">
 <meta property="og:description" content="عروض PowerPoint، فيديوهات شرح متحركة، مونتاج فيديوهات، تصميم لوجوهات، أبحاث وملخصات، ومواقع بسيطة.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/energy-bolt.jpg?v=11">
-<link rel="icon" href="assets/energy-bolt.jpg?v=11">
+<meta property="og:image" content="assets/energy-bolt.jpg?v=12">
+<link rel="icon" href="assets/energy-bolt.jpg?v=12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <main class="wrap">
@@ -30,7 +30,7 @@
       <a class="cta" href="https://wa.me/201277324517">كلمني على واتساب</a>
     </div>
     <div class="hero-media">
-      <img src="assets/energy-bolt.jpg?v=11" alt="رسم برق من فيديو الطاقة">
+      <img src="assets/energy-bolt.jpg?v=12" alt="رسم برق من فيديو الطاقة">
     </div>
   </section>
 
@@ -87,10 +87,10 @@
     <h2 class="sec-title">نماذج شعارات</h2>
     <p class="lead">أربع نماذج بأربع أفكار مختلفة: براند كافيه، ستوديو تصميم، عيادة، واسم شخصي. كل واحد بلوحة ألوان وخط مختلف، عشان تشوف المدى اللي بيشتغل فيه الشعار.</p>
     <div class="logos">
-      <img src="assets/logo-nour.jpg?v=11" alt="نموذج شعار كافيه: NOUR">
-      <img src="assets/logo-atlas.jpg?v=11" alt="نموذج شعار ستوديو تصميم: ATLAS">
-      <img src="assets/logo-sage.jpg?v=11" alt="نموذج شعار عيادة: sage">
-      <img src="assets/logo-khaled.jpg?v=11" alt="نموذج شعار شخصي: Khaled Yasser">
+      <img src="assets/logo-nour.jpg?v=12" alt="نموذج شعار كافيه: NOUR">
+      <img src="assets/logo-atlas.jpg?v=12" alt="نموذج شعار ستوديو تصميم: ATLAS">
+      <img src="assets/logo-sage.jpg?v=12" alt="نموذج شعار عيادة: sage">
+      <img src="assets/logo-khaled.jpg?v=12" alt="نموذج شعار شخصي: Khaled Yasser">
     </div>
     <p class="note">الشعار بيجي بملفات جاهزة للسوشيال ميديا والطباعة، ونسخة بلون واحد تشتغل على أي خلفية.</p>
   </section>
@@ -100,15 +100,15 @@
     <h2 class="sec-title light">عينة شغل</h2>
 
     <div class="player">
-      <video controls playsinline preload="metadata" poster="assets/pres-poster.jpg?v=11" src="assets/pres.mp4?v=11">
-        متصفحك مش بيدعم الفيديو. <a href="assets/pres.mp4?v=11">حمّل الفيديو</a>.
+      <video controls playsinline preload="metadata" poster="assets/pres-poster.jpg?v=12" src="assets/pres.mp4?v=12">
+        متصفحك مش بيدعم الفيديو. <a href="assets/pres.mp4?v=12">حمّل الفيديو</a>.
       </video>
     </div>
 
     <div class="stills">
-      <img src="assets/pres-slide-1.jpg?v=11" alt="سلايد: ENERGY، غلاف العرض">
-      <img src="assets/pres-slide-2.jpg?v=11" alt="سلايد: 10% من الطاقة بتضيع">
-      <img src="assets/pres-slide-3.jpg?v=11" alt="سلايد: Energy is never lost">
+      <img src="assets/pres-slide-1.jpg?v=12" alt="سلايد: ENERGY، غلاف العرض">
+      <img src="assets/pres-slide-2.jpg?v=12" alt="سلايد: 10% من الطاقة بتضيع">
+      <img src="assets/pres-slide-3.jpg?v=12" alt="سلايد: Energy is never lost">
     </div>
 
     <dl class="specs">
@@ -124,18 +124,23 @@
   <section class="wheel-sec">
     <p class="sec-label light">Wheel of fortune</p>
     <h2 class="sec-title light">عجلة الحظ</h2>
-    <p class="wheel-lead">لف العجلة واطلع بخصم على خدمة من خدماتي. الخصومات لحد ١٠٠٪، ولفة واحدة بس لكل زائر.</p>
+    <p class="wheel-lead">معاك كود لفة؟ اكتبه والف العجلة واطلع بخصم على خدمة من خدماتي، لحد ١٠٠٪. الكود بيشتغل مرة واحدة بس.</p>
     <div class="wheel-stage">
       <div class="wheel-pointer" aria-hidden="true"></div>
       <canvas id="wheel" width="640" height="640" role="img" aria-label="عجلة حظ عليها نسب خصم من 5% لحد 100%"></canvas>
     </div>
-    <button id="spin" class="cta wheel-btn" type="button">لف العجلة</button>
+    <form id="spin-form" class="wheel-form" autocomplete="off">
+      <input id="spin-code" class="wheel-input" type="text" inputmode="text" dir="ltr" placeholder="KY-XXXX-XXXX" maxlength="16" aria-label="كود اللفة">
+      <button id="spin" class="cta wheel-btn" type="submit">لف العجلة</button>
+    </form>
+    <p id="wheel-msg" class="wheel-msg" hidden role="alert"></p>
+    <p class="wheel-ask">مفيش كود؟ <a href="https://wa.me/201277324517?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D9%88%D8%AF%20%D9%84%D9%81%D8%A9%20%D8%B9%D8%AC%D9%84%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B8">اطلبه على واتساب</a></p>
     <div id="wheel-result" class="wheel-result" hidden aria-live="polite">
       <p class="wheel-pct" id="wheel-pct"></p>
       <p class="wheel-code">كود الخصم: <bdi id="wheel-code"></bdi></p>
       <a id="wheel-claim" class="cta dark" href="https://wa.me/201277324517">استخدم الخصم على واتساب</a>
     </div>
-    <p class="wheel-fine">الخصم على خدمة واحدة، مرة واحدة، وبيتفعل لما تبعت الكود على واتساب. نسبة الـ 100% نادرة جدا (1% بس).</p>
+    <p class="wheel-fine">الخصم على خدمة واحدة، مرة واحدة. الكود بيشتغل مرة واحدة بس، وبيطلع نفس النتيجة على أي متصفح أو جهاز. ونسبة الـ 100% نادرة جدا (1% بس).</p>
   </section>
 
   <section class="section">
@@ -164,32 +169,22 @@
   var canvas = document.getElementById('wheel');
   if (!canvas) return;
   var ctx = canvas.getContext('2d');
+  var form = document.getElementById('spin-form');
+  var input = document.getElementById('spin-code');
   var btn = document.getElementById('spin');
+  var msg = document.getElementById('wheel-msg');
   var box = document.getElementById('wheel-result');
   var pctEl = document.getElementById('wheel-pct');
   var codeEl = document.getElementById('wheel-code');
   var claim = document.getElementById('wheel-claim');
 
-  // Slice values and their real weights. The weights sum to 100 and only the
-  // 100% slice sits above 45, so the chance of landing above 45% is exactly 1%.
-  var SLICES = [
-    { v: 5,   w: 20 },
-    { v: 10,  w: 14 },
-    { v: 20,  w: 12 },
-    { v: 15,  w: 12 },
-    { v: 10,  w: 10 },
-    { v: 25,  w: 8  },
-    { v: 20,  w: 7  },
-    { v: 30,  w: 6  },
-    { v: 35,  w: 5  },
-    { v: 40,  w: 3  },
-    { v: 45,  w: 2  },
-    { v: 100, w: 1  }
-  ];
-  var N = SLICES.length;
-  var SEG = 360 / N;
-  var LIME = '#cdf564';
-  var DARK = '#14161a';
+  var VALS = [5, 10, 20, 15, 10, 25, 20, 30, 35, 40, 45, 100];
+  // One entry per valid code: [sha256 key of the code, prize slice XOR a byte of a second hash].
+  // The page cannot reveal a code or its prize. The prize slice is fixed per code, so using the
+  // same code in any browser lands on the same slice. Across the 100 codes, exactly 1 is 100%.
+  var ENTRIES = [["ab1d3e6bfbd97a97",200],["cc89a339fdfc4deb",210],["5083d1a4390cbd1e",208],["82726d60abd8f3c5",130],["84567eabc56d301f",148],["11b1e4253baddc1d",250],["741663c8d4f5602a",184],["54511070924f1764",10],["33453ffd27d35250",41],["3f7500d2eb81be50",239],["2783d9d3fe9ee15d",241],["ab08f0848066b9f9",99],["3361b78c643d90b7",175],["67c17ea63e3c8459",138],["10841e1108402fee",58],["62081a27aa5f27f9",49],["a7af335f1348eacc",56],["481845ee511a2b88",13],["5a751e60e58dbd76",94],["99c2b92b6614b050",42],["1aa3b1f4070a56a4",224],["ad90981b234e73ad",75],["08db4a54ff4a93c8",61],["5180a062ee40a285",166],["6bc235f7cb83707d",50],["12de108c9e25c61d",98],["c592392984ae95f5",212],["e06d4275d7279737",144],["4051637cbfad2720",219],["e70bb99bbb0dd2dd",76],["a712262582404f1b",156],["a521d55f337a2a4d",126],["3fd6dc46423f73df",128],["3398208991cbb065",90],["2d5cccdf5b152a87",205],["c81b81ce8fbdd2af",16],["a772803a1977d5ff",89],["f1af30c35f083602",140],["2372db0beea3f3f1",254],["6d8c9443db965c33",255],["e220316640f33ac4",20],["715910245f314fe8",183],["b36d647d921d68cb",227],["a62c3180d8c017f1",246],["3d2bce71f8a15a2e",53],["d326d493f03efaca",225],["d2339f940aeadfaa",174],["246b900dec6a8e77",141],["3d6c077334495000",56],["923aa111a9344291",9],["693204e90a8b2a89",233],["69be87517912ef66",29],["f322e13b292a0684",110],["cc6618e31fdcc3e4",211],["b5fe9bc003bf688f",201],["8db19f250bad7479",138],["4441ddc22798731d",177],["c4768ee8d30530e8",219],["a64c9af9d80070c9",89],["952eafcafe3d498b",181],["6bf2f2f586010213",196],["2e718d332dff2aaa",66],["93a2a9e2a9a0ca7e",224],["16566756a603cf3a",181],["e39dbef08762dd26",218],["8594fc656db1c4d2",146],["08defb2b90fe3751",87],["c7a4299de4e9909b",133],["17a0f2d0bf8de617",217],["67fbddad459c0cd2",255],["163642354621ca8e",51],["a1fa386aaa2d5cf9",249],["f1dfac3fcb7af74c",10],["fb4b430df58f9d3a",73],["875af20f5a73eefd",64],["a3567f0725ca7237",58],["4d0b54cfa4b4232f",171],["30a317357021711a",73],["439af330faad666f",172],["fbd3069029c2d9ba",152],["1e585ff03da42eeb",174],["9b38c8323e2ee6aa",93],["eb53bdef7a17eb12",31],["b8a8e67dd7b6354c",227],["9da9e9eb14691933",154],["9751b72b26486fd0",189],["c4177086e6d0857c",88],["75b322844aa6eb76",249],["cbcda765281fd7b9",69],["0ace8fbce55d1265",245],["d19670c99779c25b",228],["fadff0c5a4e6fd45",211],["2eb2369ca0b6d8cb",16],["bfda8dad5411558a",187],["c020bb3c708c1101",212],["2d57f824bf12a023",238],["429776b06e5b0dd7",116],["6444a289b753eca8",71],["093318028adcc614",82],["b3deb750bef17d25",155]];
+  var N = VALS.length, SEG = 360 / N;
+  var LIME = '#cdf564', DARK = '#14161a';
   var W = canvas.width, H = canvas.height, CX = W / 2, CY = H / 2, R = W / 2 - 6;
 
   function drawWheel() {
@@ -198,118 +193,121 @@
     for (var i = 0; i < N; i++) {
       var a0 = (i * SEG - 90) * Math.PI / 180;
       var a1 = ((i + 1) * SEG - 90) * Math.PI / 180;
-      var jackpot = SLICES[i].v === 100;
-      ctx.beginPath();
-      ctx.moveTo(CX, CY);
-      ctx.arc(CX, CY, R, a0, a1);
-      ctx.closePath();
+      var jackpot = VALS[i] === 100;
+      ctx.beginPath(); ctx.moveTo(CX, CY); ctx.arc(CX, CY, R, a0, a1); ctx.closePath();
       ctx.fillStyle = jackpot ? LIME : (i % 2 ? '#1e222a' : '#171a20');
       ctx.fill();
-      ctx.strokeStyle = 'rgba(247,243,234,.14)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
+      ctx.strokeStyle = 'rgba(247,243,234,.14)'; ctx.lineWidth = 2; ctx.stroke();
       ctx.save();
       ctx.translate(CX, CY);
       ctx.rotate((i * SEG + SEG / 2 - 90) * Math.PI / 180);
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       ctx.fillStyle = jackpot ? DARK : '#f7f3ea';
       ctx.font = (jackpot ? '700 40px' : '700 34px') + ' Cairo, sans-serif';
-      ctx.fillText(SLICES[i].v + '%', R - 34, 0);
+      ctx.fillText(VALS[i] + '%', R - 34, 0);
       ctx.restore();
     }
-    ctx.beginPath();
-    ctx.arc(CX, CY, 62, 0, Math.PI * 2);
-    ctx.fillStyle = '#0d0f12';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(205,245,100,.5)';
-    ctx.lineWidth = 4;
-    ctx.stroke();
-    ctx.fillStyle = LIME;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.beginPath(); ctx.arc(CX, CY, 62, 0, Math.PI * 2);
+    ctx.fillStyle = '#0d0f12'; ctx.fill();
+    ctx.strokeStyle = 'rgba(205,245,100,.5)'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = LIME; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '700 34px Cairo, sans-serif';
     ctx.fillText('\u062d\u0638', CX, CY);
   }
   drawWheel();
 
-  function pick() {
-    var total = 0, i;
-    for (i = 0; i < N; i++) total += SLICES[i].w;
-    var r = Math.random() * total;
-    for (i = 0; i < N; i++) {
-      r -= SLICES[i].w;
-      if (r <= 0) return i;
-    }
-    return 0;
+  function sha(text) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+      return new Uint8Array(buf);
+    });
+  }
+  function hex(bytes, n) {
+    var s = '';
+    for (var i = 0; i < n; i++) s += ('0' + bytes[i].toString(16)).slice(-2);
+    return s;
   }
 
-  function makeCode() {
-    var s = '', chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    for (var i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
-    return 'KY-' + s;
+  // returns slice index for a valid code, or -1
+  function lookup(raw) {
+    var c = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.indexOf('KY') === 0) c = c.slice(2);
+    if (c.length !== 8) return Promise.resolve(-1);
+    return Promise.all([sha('ky:' + c), sha('pz:' + c)]).then(function (r) {
+      var key = hex(r[0], 8);
+      for (var i = 0; i < ENTRIES.length; i++) {
+        if (ENTRIES[i][0] === key) {
+          var idx = ENTRIES[i][1] ^ r[1][0];
+          return (idx >= 0 && idx < N) ? { idx: idx, code: 'KY-' + c.slice(0, 4) + '-' + c.slice(4) } : -1;
+        }
+      }
+      return -1;
+    });
   }
 
-  var KEY = 'ky_wheel_2026';
+  var KEY = 'ky_wheel_codes_2026';
   var rotation = 0, spinning = false;
 
-  function show(index, saved) {
-    var v = SLICES[index].v;
-    var c = (saved && saved.code) ? saved.code : makeCode();
-    if (!saved) {
-      try { localStorage.setItem(KEY, JSON.stringify({ i: index, code: c, t: Date.now() })); } catch (e) {}
-    }
-    pctEl.textContent = '\u0645\u0628\u0631\u0648\u0643! \u062e\u0635\u0645 ' + v + '%';
-    codeEl.textContent = c;
-    claim.href = 'https://wa.me/201277324517?text=' + encodeURIComponent('\u0639\u0627\u064a\u0632 \u0623\u0633\u062a\u062e\u062f\u0645 \u062e\u0635\u0645 \u0639\u062c\u0644\u0629 \u0627\u0644\u062d\u0638: ' + v + '% \u2014 \u0643\u0648\u062f ' + c);
-    box.hidden = false;
-    btn.hidden = true;
-    btn.disabled = true;
+  function store(code, idx) {
+    try {
+      var all = JSON.parse(localStorage.getItem(KEY) || '{}');
+      all[code] = idx;
+      localStorage.setItem(KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function stored(code) {
+    try {
+      var all = JSON.parse(localStorage.getItem(KEY) || '{}');
+      return typeof all[code] === 'number' ? all[code] : -1;
+    } catch (e) { return -1; }
   }
 
-  function spinTo(index) {
+  function say(text) {
+    msg.textContent = text;
+    msg.hidden = !text;
+  }
+
+  function show(idx, code) {
+    var v = VALS[idx];
+    pctEl.textContent = '\u0645\u0628\u0631\u0648\u0643! \u062e\u0635\u0645 ' + v + '%';
+    codeEl.textContent = code;
+    claim.href = 'https://wa.me/201277324517?text=' + encodeURIComponent('\u0639\u0627\u064a\u0632 \u0623\u0633\u062a\u062e\u062f\u0645 \u062e\u0635\u0645 \u0639\u062c\u0644\u0629 \u0627\u0644\u062d\u0638: ' + v + '% \u2014 \u0643\u0648\u062f ' + code);
+    box.hidden = false;
+    form.hidden = true;
+  }
+
+  function spinTo(idx, code) {
     spinning = true;
     btn.disabled = true;
-    btn.textContent = '\u0628\u062a\u0644\u0641...';
-    var targetCenter = index * SEG + SEG / 2;
+    var tc = idx * SEG + SEG / 2;
     var jitter = (Math.random() - 0.5) * SEG * 0.6;
-    var base = ((-targetCenter - jitter) % 360 + 360) % 360;
+    var base = ((-tc - jitter) % 360 + 360) % 360;
     var start = ((rotation % 360) + 360) % 360;
     var delta = 360 * 5 + (((base - start) % 360) + 360) % 360;
     var from = rotation, dur = 4200, t0 = null;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) dur = 900;
-
     function frame(ts) {
       if (t0 === null) t0 = ts;
       var p = Math.min(1, (ts - t0) / dur);
-      var e = 1 - Math.pow(1 - p, 4);
-      rotation = from + delta * e;
+      rotation = from + delta * (1 - Math.pow(1 - p, 4));
       canvas.style.transform = 'rotate(' + rotation + 'deg)';
-      if (p < 1) {
-        requestAnimationFrame(frame);
-      } else {
-        spinning = false;
-        btn.textContent = '\u0644\u0641 \u0627\u0644\u0639\u062c\u0644\u0629';
-        show(index);
-      }
+      if (p < 1) { requestAnimationFrame(frame); }
+      else { spinning = false; btn.disabled = false; store(code, idx); show(idx, code); }
     }
     requestAnimationFrame(frame);
   }
 
-  btn.addEventListener('click', function () {
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
     if (spinning) return;
-    spinTo(pick());
+    say('');
+    if (!window.crypto || !crypto.subtle) { say('\u0627\u0644\u0645\u062a\u0635\u0641\u062d \u062f\u0647 \u0645\u0634 \u0628\u064a\u062f\u0639\u0645 \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0643\u0648\u062f. \u062c\u0631\u0628 \u0645\u062a\u0635\u0641\u062d \u062a\u0627\u0646\u064a.'); return; }
+    lookup(input.value || '').then(function (r) {
+      if (r === -1) { say('\u0627\u0644\u0643\u0648\u062f \u0645\u0634 \u0635\u062d\u064a\u062d. \u062a\u0623\u0643\u062f \u0645\u0646\u0647 \u0623\u0648 \u0627\u0637\u0644\u0628 \u0643\u0648\u062f \u062c\u062f\u064a\u062f \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628.'); return; }
+      var prev = stored(r.code);
+      if (prev >= 0) { rotation = ((-(prev * SEG + SEG / 2)) % 360 + 360) % 360; canvas.style.transform = 'rotate(' + rotation + 'deg)'; show(prev, r.code); return; }
+      spinTo(r.idx, r.code);
+    });
   });
-
-  try {
-    var prev = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (prev && typeof prev.i === 'number') {
-      rotation = ((-(prev.i * SEG + SEG / 2)) % 360 + 360) % 360;
-      canvas.style.transform = 'rotate(' + rotation + 'deg)';
-      show(prev.i, prev);
-    }
-  } catch (e) {}
 })();
 </script>
 </body>
