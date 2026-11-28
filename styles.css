@@ -246,6 +246,29 @@ a { color: inherit; }
   color: var(--muted);
 }
 
+/* Logo samples */
+.lead {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #4a4643;
+  max-width: 62ch;
+}
+
+.logos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.logos img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--hair);
+}
+
 /* Sample work */
 .sample {
   margin-top: 46px;
@@ -399,6 +422,8 @@ a { color: inherit; }
   .hero-media { max-width: 420px; justify-self: end; }
   .ticker { margin: 22px 0 0; border-radius: 0; }
   .cards { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cards > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .logos { grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .sample { padding: 36px; border-radius: 32px; }
   .contact { padding: 36px; border-radius: 32px; }
   .specs { grid-template-columns: repeat(4, 1fr); }
