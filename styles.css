@@ -929,3 +929,43 @@ html[dir=rtl] .tab-ind{left:0;right:auto}
  .fab{width:52px;height:52px;left:14px;bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){.card.swap{animation:none}.tab-ind{transition:none}}
+
+/* v28 splash + category strip + category pages */
+.splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(520px 520px at 50% 45%,rgba(205,245,100,.18),transparent 65%),#0b0d12;animation:spOut .6s 2.3s cubic-bezier(.4,0,.2,1) forwards}
+.sp-logo{position:relative;width:112px;height:112px;animation:spIn .9s cubic-bezier(.2,1.2,.3,1) both}
+.sp-logo img{display:block;width:112px;height:112px;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.sp-ring{position:absolute;inset:-14px;border-radius:38px;border:2px solid rgba(205,245,100,.55);animation:spRing 1.6s .5s ease-out infinite}
+@keyframes spIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes spRing{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes spOut{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+html.sp-lock,html.sp-lock body{overflow:hidden}
+html.sp-lock .fab,html.sp-lock .wheel-fab{opacity:0}
+@media (prefers-reduced-motion:reduce){.sp-ring{display:none}.splash{animation-delay:1.4s}}
+.catstrip{padding:30px 0 6px;background:var(--bg,#f7f3ea)}
+.cat-lead{margin:0 0 14px;font-weight:800;font-size:15px;color:#59534a}
+.cat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cat-tile{font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 8px 14px;text-decoration:none;color:var(--ink);box-shadow:0 6px 20px rgba(11,13,18,.05);transition:transform .25s,box-shadow .25s,border-color .25s}
+.cat-tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,13,18,.12);border-color:#cfc9bb}
+.cat-tile b{font-size:14.5px;line-height:1.35}
+.cat-tile small{font-size:12px;color:#7a7468}
+.cat-ic{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#0b0d12,#1b2029);color:#cdf564;box-shadow:0 8px 20px rgba(11,13,18,.25),0 0 0 4px rgba(205,245,100,.28)}
+.cat-wheel .cat-ic{background:#0b0d12}
+.cat-spin{display:block;width:40px;height:40px;border-radius:50%;background:conic-gradient(#cdf564 0 25%,#0b0d12 0 50%,#cdf564 0 75%,#0b0d12 0);border:2px solid #cdf564;animation:catSpin 6s linear infinite}
+@keyframes catSpin{to{transform:rotate(360deg)}}
+.cat-page{display:none;position:fixed;inset:0;z-index:190;overflow-y:auto;background:#f7f3ea;padding:76px 0 40px}
+.cat-page.open{display:block;animation:wpIn .4s cubic-bezier(.2,.8,.2,1)}
+.cp-bar{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(11,13,18,.92);backdrop-filter:blur(10px)}
+.cp-brand{display:flex;align-items:center;gap:10px;color:#f7f3ea}.cp-brand img{border-radius:9px}
+.cp-close{background:#cdf564;color:#0b0d12;border:0;border-radius:99px;padding:9px 18px;font:700 14px Cairo,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cp-head{display:flex;align-items:center;gap:16px;margin:10px 0 6px}
+.cp-ic{flex:0 0 auto;width:72px;height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#0b0d12,#1b2029);color:#cdf564;box-shadow:0 10px 26px rgba(11,13,18,.28)}
+.cp-ic svg{width:34px;height:34px}
+.cp-head h2{margin:2px 0 4px;font-size:clamp(24px,5vw,34px);font-weight:900}
+.cp-desc{margin:0;color:#59534a}
+.cp-more{text-align:center;margin-top:26px}
+html.wp-lock .cat-page:not(.open){display:none}
+@media (max-width:640px){
+ .cat-row{gap:8px}.cat-tile{padding:12px 4px 10px;border-radius:18px}.cat-ic{width:54px;height:54px}.cat-tile b{font-size:12.5px}.cat-tile small{font-size:10.5px}
+ .cat-spin{width:34px;height:34px}
+ .cat-page .cards{padding-bottom:30px}
+}
