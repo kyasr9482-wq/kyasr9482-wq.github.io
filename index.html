@@ -10,22 +10,24 @@
 <meta property="og:title" content="Khaled Yasser | حلول التصميم والإنتاج الرقمي للطلاب">
 <meta property="og:description" content="عروض PowerPoint، فيديوهات شرح متحركة، مونتاج، تصميم شعارات، سير ذاتية، أبحاث وملخصات، ومواقع بسيطة.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/energy-bolt.jpg?v=22">
-<link rel="icon" type="image/png" href="assets/favicon.png?v=22">
+<meta property="og:image" content="assets/energy-bolt.jpg?v=23">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=23">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
+<div class="progress" id="progress"></div>
+<a class="fab" href="https://wa.me/201277324517" aria-label="راسلنا عبر واتساب"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1121 12z"/></svg></a>
 <header class="site-header">
   <div class="container hdr">
     <a class="brand" href="#top" aria-label="Khaled Yasser">
-      <img src="assets/khaled-icon.png?v=22" width="44" height="44" alt="شعار Khaled Yasser">
+      <img src="assets/khaled-icon.png?v=23" width="44" height="44" alt="شعار Khaled Yasser">
       <span class="brand-text"><b dir="ltr">Khaled Yasser</b><small>حلول التصميم والإنتاج الرقمي</small></span>
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي">
-      <a href="#top">الرئيسية</a><a href="#services">الخدمات</a><a href="#how">طريقة العمل</a><a href="#work">أعمالنا</a><a href="#team">الفريق</a><a href="#wheel-offer">عجلة الحظ</a><a href="#contact">تواصل معنا</a>
+      <a href="#top">الرئيسية</a><a href="#services">الخدمات</a><a href="#how">طريقة العمل</a><a href="#work">أعمالنا</a><a href="#team">الفريق</a><a href="#faq">الأسئلة</a><a href="#wheel-offer">عجلة الحظ</a><a href="#contact">تواصل معنا</a>
     </nav>
     <a class="btn btn-lime hdr-cta" href="https://wa.me/201277324517">اطلب خدمتك</a>
   </div>
@@ -44,13 +46,17 @@
           <a class="btn btn-ghost" href="#services">استعرض الخدمات</a>
         </div>
         <ul class="facts">
-          <li><b>7</b><span>خدمات متخصصة</span></li>
-          <li><b><bdi>50</bdi> ج.م</b><span>بداية الأسعار</span></li>
-          <li><b><bdi>100%</bdi></b><span>أعلى خصم في عجلة الحظ</span></li>
+          <li><b><bdi><span data-count="7">7</span></bdi></b><span>خدمات متخصصة</span></li>
+          <li><b><bdi><span data-count="50">50</span></bdi> ج.م</b><span>بداية الأسعار</span></li>
+          <li><b><bdi><span data-count="100">100</span>%</bdi></b><span>أعلى خصم في عجلة الحظ</span></li>
         </ul>
       </div>
-      <div class="hero-media">
-        <img src="assets/energy-bolt.jpg?v=22" alt="لقطة من فيديو شرح الطاقة">
+      <div class="hero-visual" aria-hidden="false">
+        <span class="orbit o1"></span><span class="orbit o2"></span>
+        <div class="hero-media"><img src="assets/energy-bolt.jpg?v=23" alt="لقطة من فيديو شرح الطاقة"></div>
+        <span class="chip c1"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 3 2 4-4"/></svg>عروض تقديمية</span>
+        <span class="chip c2"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>موشن جرافيك</span>
+        <span class="chip c3"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><circle cx="12" cy="14" r="2"/></svg>شعارات</span>
       </div>
     </div>
   </section>
@@ -63,51 +69,76 @@
     <div class="container">
       <div class="sec-head reveal"><p class="sec-label">Services</p><h2 class="sec-title">الخدمات والأسعار</h2><span class="bar"></span></div>
       <p class="lead reveal">جميع الأسعار بالجنيه المصري، والدفع عبر فودافون كاش.</p>
+      <div class="tabs reveal" role="tablist" aria-label="تصفية الخدمات">
+        <button class="tab on" data-f="all" role="tab" aria-selected="true">كل الخدمات</button>
+        <button class="tab" data-f="study" role="tab" aria-selected="false">الخدمات الدراسية</button>
+        <button class="tab" data-f="design" role="tab" aria-selected="false">التصميم</button>
+        <button class="tab" data-f="video" role="tab" aria-selected="false">الفيديو</button>
+      </div>
       <div class="cards">
-      <article class="card reveal">
-        <div class="card-top"><span class="card-num">01</span><span class="price">من 50 إلى 100 جنيه</span></div>
+      <article class="card reveal" data-cat="study">
+        <div class="card-top"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 3 2 4-4"/></svg></span><span class="price">من 50 إلى 100 جنيه</span></div>
+        <span class="card-num">01</span>
         <h3>عروض PowerPoint</h3>
         <p>سلايدات منظمة بألوان وخطوط متسقة، وأشكال وجداول توضح الفكرة بدلًا من النصوص الطويلة.</p>
         <a class="card-link" href="https://wa.me/201277324517?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%B9%D8%B1%D9%88%D8%B6%20PowerPoint">اطلب الخدمة <span aria-hidden="true">←</span></a>
       </article>
-      <article class="card reveal">
-        <div class="card-top"><span class="card-num">02</span><span class="price">حسب الموضوع</span></div>
+      <article class="card reveal" data-cat="video">
+        <div class="card-top"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></span><span class="price">حسب الموضوع</span></div>
+        <span class="card-num">02</span>
         <h3>فيديوهات شرح متحركة</h3>
         <p>موشن جرافيك مبسّط يشرح موضوعًا دراسيًا في دقيقة أو دقيقتين، بصوت أو بدونه.</p>
         <a class="card-link" href="https://wa.me/201277324517?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D8%B4%D8%B1%D8%AD%20%D9%85%D8%AA%D8%AD%D8%B1%D9%83%D8%A9">اطلب الخدمة <span aria-hidden="true">←</span></a>
       </article>
-      <article class="card reveal">
-        <div class="card-top"><span class="card-num">03</span><span class="price">من 50 إلى 150 جنيه</span></div>
+      <article class="card reveal" data-cat="study">
+        <div class="card-top"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span class="price">من 50 إلى 150 جنيه</span></div>
+        <span class="card-num">03</span>
         <h3>أبحاث وملخصات</h3>
         <p>بحث منسق مع المراجع، أو ملخص مرتب للمادة قبل الامتحان.</p>
         <a class="card-link" href="https://wa.me/201277324517?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%A3%D8%A8%D8%AD%D8%A7%D8%AB%20%D9%88%D9%85%D9%84%D8%AE%D8%B5%D8%A7%D8%AA">اطلب الخدمة <span aria-hidden="true">←</span></a>
       </article>
-      <article class="card reveal">
-        <div class="card-top"><span class="card-num">04</span><span class="price">من 300 إلى 500 جنيه</span></div>
+      <article class="card reveal" data-cat="design">
+        <div class="card-top"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><span class="price">من 300 إلى 500 جنيه</span></div>
+        <span class="card-num">04</span>
         <h3>مواقع بسيطة</h3>
         <p>صفحة تعريفية لمشروعك أو معرض أعمال شخصي، تعمل بكفاءة على الهاتف والكمبيوتر.</p>
         <a class="card-link" href="https://wa.me/201277324517?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D9%88%D8%A7%D9%82%D8%B9%20%D8%A8%D8%B3%D9%8A%D8%B7%D8%A9">اطلب الخدمة <span aria-hidden="true">←</span></a>
       </article>
-      <article class="card reveal">
-        <div class="card-top"><span class="card-num">05</span><span class="price">من 150 إلى 350 جنيه</span></div>
+      <article class="card reveal" data-cat="design">
+        <div class="card-top"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><circle cx="12" cy="14" r="2"/></svg></span><span class="price">من 150 إلى 350 جنيه</span></div>
+        <span class="card-num">05</span>
         <h3>تصميم الشعارات</h3>
         <p>شعار لشركة أو علامة أو اسم شخصي بفكرة واضحة، يظهر بجودة على الحساب الشخصي واللافتات. نسلّم ملفات جاهزة للنشر والطباعة.</p>
         <a class="card-link" href="https://wa.me/201277324517?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1%D8%A7%D8%AA">اطلب الخدمة <span aria-hidden="true">←</span></a>
       </article>
-      <article class="card reveal">
-        <div class="card-top"><span class="card-num">06</span><span class="price">من 100 إلى 300 جنيه</span></div>
+      <article class="card reveal" data-cat="video">
+        <div class="card-top"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 18M8 15.5L20 6"/></svg></span><span class="price">من 100 إلى 300 جنيه</span></div>
+        <span class="card-num">06</span>
         <h3>مونتاج وتعديل الفيديو</h3>
         <p>تقطيع وترتيب المشاهد، وإضافة النصوص والموسيقى، وتصدير الفيديو جاهزًا للنشر.</p>
         <a class="card-link" href="https://wa.me/201277324517?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88">اطلب الخدمة <span aria-hidden="true">←</span></a>
       </article>
-      <article class="card reveal">
-        <div class="card-top"><span class="card-num">07</span><span class="price">من 50 إلى 150 جنيه</span></div>
+      <article class="card reveal" data-cat="study">
+        <div class="card-top"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><span class="price">من 50 إلى 150 جنيه</span></div>
+        <span class="card-num">07</span>
         <h3>السيرة الذاتية (CV)</h3>
         <p>سيرة ذاتية مرتبة بمظهر احترافي، بصيغة PDF جاهزة للتقديم على التدريب أو الوظيفة، بالعربية أو الإنجليزية.</p>
         <a class="card-link" href="https://wa.me/201277324517?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%28CV%29">اطلب الخدمة <span aria-hidden="true">←</span></a>
       </article>
       </div>
       <p class="note reveal">ننفّذ الموشن جرافيك من الصفر، ونقدّم مونتاجًا وتعديلًا لفيديوهات مصوّرة بالكاميرا.</p>
+    </div>
+  </section>
+
+  <section class="section why" id="why">
+    <div class="container">
+      <div class="sec-head reveal"><p class="sec-label">Why us</p><h2 class="sec-title">لماذا تختارنا</h2><span class="bar"></span></div>
+      <div class="whys">
+        <div class="why-i reveal"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><h3>تصميم أنيق</h3><p>ألوان وخطوط متسقة ومظهر احترافي في كل عمل.</p></div>
+        <div class="why-i reveal"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>تسليم في الموعد</h3><p>نتفق على الموعد قبل البدء ونلتزم به.</p></div>
+        <div class="why-i reveal"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>مراجعة الجودة</h3><p>يراجع الفريق كل عمل معًا قبل تسليمه إليك.</p></div>
+        <div class="why-i reveal"><span class="card-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span><h3>أسعار مناسبة للطلاب</h3><p>أسعار واضحة بالجنيه المصري، وخصومات عبر عجلة الحظ.</p></div>
+      </div>
     </div>
   </section>
 
@@ -133,16 +164,16 @@
           <div><dt>اللغة</dt><dd>الإنجليزية</dd></div>
         </dl>
         <div class="stills">
-          <img src="assets/pres-slide-1.jpg?v=22" alt="شريحة: ENERGY، غلاف العرض">
-          <img src="assets/pres-slide-2.jpg?v=22" alt="شريحة: 10% من الطاقة تُهدر">
-          <img src="assets/pres-slide-3.jpg?v=22" alt="شريحة: Energy is never lost">
+          <img src="assets/pres-slide-1.jpg?v=23" alt="شريحة: ENERGY، غلاف العرض">
+          <img src="assets/pres-slide-2.jpg?v=23" alt="شريحة: 10% من الطاقة تُهدر">
+          <img src="assets/pres-slide-3.jpg?v=23" alt="شريحة: Energy is never lost">
         </div>
         <p class="sample-note">هذا فيديو كامل من أعمالنا، وليس عرضًا تقديميًا فقط. هل تحتاج عملًا مشابهًا؟ راسلنا عبر واتساب.</p>
         <a class="btn btn-lime" href="https://wa.me/201277324517?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%B9%D9%85%D9%84%20%D9%85%D8%B4%D8%A7%D8%A8%D9%87%20%D9%84%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%B4%D8%B1%D8%AD%20%D8%A7%D9%84%D8%B7%D8%A7%D9%82%D8%A9">اطلب عملًا مشابهًا</a>
       </div>
       <div class="player">
-        <video controls playsinline preload="metadata" poster="assets/pres-poster.jpg?v=22" src="assets/pres.mp4?v=22">
-          متصفحك لا يدعم تشغيل الفيديو. <a href="assets/pres.mp4?v=22">تحميل الفيديو</a>.
+        <video controls playsinline preload="metadata" poster="assets/pres-poster.jpg?v=23" src="assets/pres.mp4?v=23">
+          متصفحك لا يدعم تشغيل الفيديو. <a href="assets/pres.mp4?v=23">تحميل الفيديو</a>.
         </video>
       </div>
     </div>
@@ -153,10 +184,10 @@
       <div class="sec-head reveal"><p class="sec-label">Logos</p><h2 class="sec-title">نماذج شعارات</h2><span class="bar"></span></div>
       <p class="lead reveal">أربعة نماذج لأفكار مختلفة: مقهى، استوديو تصميم، عيادة، وعلامة شخصية. لكل نموذج ألوان وخط مختلفان لإظهار تنوّع الاستخدام.</p>
       <div class="logos">
-        <img class="reveal" src="assets/logo-nour.jpg?v=22" alt="نموذج شعار مقهى: NOUR">
-        <img class="reveal" src="assets/logo-atlas.jpg?v=22" alt="نموذج شعار استوديو تصميم: ATLAS">
-        <img class="reveal" src="assets/logo-sage.jpg?v=22" alt="نموذج شعار عيادة: sage">
-        <img class="reveal" src="assets/logo-khaled.jpg?v=22" alt="نموذج شعار شخصي: Khaled Yasser">
+        <img class="reveal" src="assets/logo-nour.jpg?v=23" alt="نموذج شعار مقهى: NOUR">
+        <img class="reveal" src="assets/logo-atlas.jpg?v=23" alt="نموذج شعار استوديو تصميم: ATLAS">
+        <img class="reveal" src="assets/logo-sage.jpg?v=23" alt="نموذج شعار عيادة: sage">
+        <img class="reveal" src="assets/logo-khaled.jpg?v=23" alt="نموذج شعار شخصي: Khaled Yasser">
       </div>
       <p class="note reveal">يُسلَّم الشعار بملفات جاهزة للنشر والطباعة، مع نسخة بلون واحد تناسب أي خلفية.</p>
     </div>
@@ -167,6 +198,24 @@
       <div class="sec-head reveal"><p class="sec-label">Team</p><h2 class="sec-title">فريقنا</h2><span class="bar"></span></div>
       <p class="lead reveal">فريق صغير يضم مصممين ومونتيرين وكتّابًا وباحثين. يتولى كل عضو ما يتقنه، ونراجع العمل معًا قبل تسليمه لضمان جودته من المرة الأولى.</p>
       <ul class="roles reveal"><li>تصميم</li><li>مونتاج</li><li>كتابة</li><li>أبحاث</li><li>مراجعة الجودة</li></ul>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="container faq-wrap">
+      <div class="faq-head">
+        <div class="sec-head reveal"><p class="sec-label">FAQ</p><h2 class="sec-title">الأسئلة الشائعة</h2><span class="bar"></span></div>
+        <p class="lead reveal">إجابات مختصرة عن أكثر ما يسأل عنه الطلاب. وإن لم تجد سؤالك، راسلنا عبر واتساب.</p>
+        <a class="btn btn-dark reveal" href="https://wa.me/201277324517">اسأل عبر واتساب</a>
+      </div>
+      <div class="faq-list">
+        <details class="faq reveal"><summary>كيف أطلب خدمة؟</summary><p>أرسل لنا الموضوع أو الملف عبر واتساب، ونرد عليك بالسعر والموعد المتوقع للتسليم.</p></details>
+        <details class="faq reveal"><summary>كيف يتم الدفع؟</summary><p>الدفع عبر فودافون كاش، وجميع الأسعار بالجنيه المصري.</p></details>
+        <details class="faq reveal"><summary>كيف أعرف السعر النهائي؟</summary><p>تظهر لكل خدمة بداية ونهاية للسعر، ويتحدد السعر النهائي حسب حجم العمل. نرسل لك السعر بعد الاطلاع على طلبك.</p></details>
+        <details class="faq reveal"><summary>ما الملفات التي سأستلمها؟</summary><p>الشعار بملفات جاهزة للنشر والطباعة مع نسخة بلون واحد، والسيرة الذاتية بصيغة PDF، والفيديو جاهزًا للنشر.</p></details>
+        <details class="faq reveal"><summary>هل السيرة الذاتية متاحة بالإنجليزية؟</summary><p>نعم، نعدّ السيرة الذاتية بالعربية أو الإنجليزية حسب حاجتك.</p></details>
+        <details class="faq reveal"><summary>كيف تعمل عجلة الحظ؟</summary><p>أدخل كود اللفّة وأدِر العجلة لتحصل على خصم يصل إلى 100% على خدمة واحدة ولمرة واحدة. إن لم يكن لديك كود، اطلبه عبر واتساب.</p></details>
+      </div>
     </div>
   </section>
 
@@ -209,7 +258,7 @@
 
   <footer class="foot">
     <div class="container foot-in">
-      <span class="foot-brand"><img src="assets/khaled-icon.png?v=22" width="32" height="32" alt=""><b dir="ltr">Khaled Yasser</b></span>
+      <span class="foot-brand"><img src="assets/khaled-icon.png?v=23" width="32" height="32" alt=""><b dir="ltr">Khaled Yasser</b></span>
       <span>الأسعار والخدمات محدّثة بتاريخ 28 نوفمبر 2026.</span>
     </div>
   </footer>
@@ -395,6 +444,23 @@ if(!('IntersectionObserver' in window)){return;}
 document.documentElement.classList.add('js-reveal');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -4% 0px'});
 els.forEach(function(el,i){el.style.transitionDelay=((i%3)*70)+'ms';io.observe(el);});
+var pr=document.getElementById('progress');
+function onS(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;pr.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';}
+addEventListener('scroll',onS,{passive:true});onS();
+[].slice.call(document.querySelectorAll('.tab')).forEach(function(t){t.addEventListener('click',function(){
+ var f=t.getAttribute('data-f');
+ [].slice.call(document.querySelectorAll('.tab')).forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t);});
+ [].slice.call(document.querySelectorAll('.card')).forEach(function(c){var show=f==='all'||c.getAttribute('data-cat')===f;c.hidden=!show;if(show){c.classList.add('in');}});
+});});
+[].slice.call(document.querySelectorAll('.card')).forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
+var cn=[].slice.call(document.querySelectorAll('[data-count]'));
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,end=+el.getAttribute('data-count'),t0=null;
+  function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st);}
+  requestAnimationFrame(st);});},{threshold:0.5});
+ cn.forEach(function(el){co.observe(el);});
+ setTimeout(function(){cn.forEach(function(el){el.textContent=el.getAttribute('data-count');});},4500);
+}
 setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},4000);
 })();
 </script>
