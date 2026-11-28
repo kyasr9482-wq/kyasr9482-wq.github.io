@@ -262,6 +262,8 @@ a { color: inherit; }
   margin-top: 20px;
 }
 
+.logos img:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 .logos img {
   width: 100%;
   height: auto;
