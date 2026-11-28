@@ -1036,3 +1036,18 @@ html.wp-lock .cat-page:not(.open){display:none}
 /* v32 */
 .catstrip{padding-top:34px}
 @media (max-width:640px){.mv-l{display:inline-block;font-size:12px;width:100%;text-align:center;margin-top:2px}.mv-a{flex-direction:column;align-items:stretch}}
+/* v33: home = hero + icons, rest on separate pages */
+.sp{display:none;position:fixed;inset:0;z-index:180;overflow-y:auto;background:#f7f3ea;padding-top:62px;-webkit-overflow-scrolling:touch}
+.sp.open{display:block;animation:wpIn .4s cubic-bezier(.2,.8,.2,1)}
+.sp-bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:11px 20px;background:rgba(11,13,18,.94);backdrop-filter:blur(10px);color:#fff}
+.sp-bar b{font-size:17px}
+.sp-x{background:#cdf564;color:#0b0d12;border:0;border-radius:99px;padding:9px 18px;font:700 14px Cairo,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center}
+.sp-body>section:first-child{margin-top:0}
+.cat-lead2{margin-top:26px}
+.cat-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cm{font:700 15px Cairo,sans-serif;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(11,13,18,.05);transition:.25s}
+.cm:hover{background:#0b0d12;color:#cdf564;transform:translateY(-2px)}
+.catstrip{padding-bottom:56px}
+.foot2 .f-top{display:none}
+@media (max-width:640px){.cm{flex:1 1 calc(50% - 10px);padding:0 10px;font-size:14px}.catstrip{padding-bottom:40px}}
+@media (max-width:640px){.hero-visual{display:none!important}.hero-band{padding-bottom:30px}}
