@@ -1181,3 +1181,4 @@ body{font-size:17px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
  .c1{left:-14px;top:-18px}.c2{right:-14px;top:46%}.c3{left:-6px;bottom:-16px}
  .orbit{border-color:rgba(124,92,255,.5)}
 }
+.facts{grid-template-columns:repeat(2,1fr)!important;max-width:380px}
