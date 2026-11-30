@@ -739,15 +739,19 @@ function d64(x){var b=atob(x),a=new Uint8Array(b.length);for(var i=0;i<b.length;
 async function key(code,salt){var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.trim().toUpperCase()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:250000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);}
 async function open(id,code){var r=await fetch('assets/phys/'+id+'.json?'+Date.now());if(!r.ok)return {err:'pending'};var d=await r.json();
  for(var i=0;i<d.w.length;i++){try{var w=d.w[i],k=await key(code,d64(w.s));var raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(w.i)},k,d64(w.c));
+  if(!d.c)return {err:'ready'};
   var K=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(d.i)},K,d64(d.c));
   return {blob:new Blob([pt],{type:d.mime}),name:d.name};}catch(e){}}
  return {err:'bad'};}
+var MAX=4;function used(id){try{return +localStorage.getItem('kyp_'+id)||0}catch(e){return 0}}function setUsed(id,n){try{localStorage.setItem('kyp_'+id,n)}catch(e){}}
 bs.forEach(function(b){var f=b.querySelector('form'),inp=b.querySelector('input'),m=b.querySelector('.lock-m'),id=b.getAttribute('data-id');
- f.addEventListener('submit',async function(e){e.preventDefault();if(!inp.value.trim())return;m.className='lock-m';m.textContent='جارٍ التحقق...';
+ if(used(id)>=MAX){inp.disabled=true;m.className='lock-m bad';m.textContent='انتهت المحاولات (٤). تواصل معنا على واتساب.';}
+ f.addEventListener('submit',async function(e){e.preventDefault();if(!inp.value.trim())return;if(used(id)>=MAX){m.className='lock-m bad';m.textContent='انتهت المحاولات (٤). تواصل معنا على واتساب.';inp.disabled=true;return;}m.className='lock-m';m.textContent='جارٍ التحقق...';
   try{var r=await open(id,inp.value);
-   if(r.blob){var u=URL.createObjectURL(r.blob),a=document.createElement('a');a.href=u;a.download=r.name;a.className='lock-dl';a.textContent='تحميل البحث: '+r.name;f.replaceWith(a);m.className='lock-m ok';m.textContent='تم فتح البحث';a.click();}
+   if(r.blob){setUsed(id,0);var u=URL.createObjectURL(r.blob),a=document.createElement('a');a.href=u;a.download=r.name;a.className='lock-dl';a.textContent='تحميل البحث: '+r.name;f.replaceWith(a);m.className='lock-m ok';m.textContent='تم فتح البحث';a.click();}
+   else if(r.err==='ready'){setUsed(id,0);m.className='lock-m ok';m.textContent='الكود صحيح. البحث قيد التجهيز وهيتفتح هنا أول ما يجهز.';}
    else if(r.err==='pending'){m.className='lock-m bad';m.textContent='الملف قيد التجهيز، تواصل معنا على واتساب.';}
-   else{m.className='lock-m bad';m.textContent='الكود غير صحيح.';}
+   else{var n=used(id)+1;setUsed(id,n);m.className='lock-m bad';m.textContent=n>=MAX?'الكود غير صحيح. انتهت المحاولات (٤).':'الكود غير صحيح. باقي '+(MAX-n)+' محاولات.';if(n>=MAX)inp.disabled=true;}
   }catch(x){m.className='lock-m bad';m.textContent='تعذّر الفتح، جرّب مرة أخرى.';}});});})();
 </script></body>
 </html>
