@@ -1226,3 +1226,8 @@ body{font-size:17px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .role-en{font-family:Inter,Cairo,sans-serif;font-size:clamp(11px,2.5vw,15px);font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#ffc65a;margin:10px 0 2px}
 .ios-tip{color:#ffc65a;font-size:14px;margin:12px 0 0}
 #installBtn[hidden],.ios-tip[hidden]{display:none}
+
+/* service landing keyword sections */
+.seo-h2{font-size:23px;line-height:1.5;margin:38px 0 10px;color:#14161a}
+.seo-kw p{margin:0 0 10px;font-size:15.5px;line-height:1.95;color:#4a4643;max-width:70ch}
+.seo-en{direction:ltr;text-align:left;color:#7a736c;font-size:13px;letter-spacing:.02em;margin-top:14px!important}
