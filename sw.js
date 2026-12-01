@@ -1,5 +1,5 @@
 const V = 'helix-v1';
-const SHELL = ['/', '/offline.html', '/styles.css?v=55', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/favicon.png'];
+const SHELL = ['/', '/offline.html', '/styles.css?v=56', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/favicon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
