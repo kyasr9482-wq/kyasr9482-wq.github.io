@@ -74,7 +74,6 @@
         <button type="button" class="cat-tile" data-cat="study"><span class="cat-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/></svg></span><b>العروض والمستندات</b><small>عروض وأبحاث وسير ذاتية</small></button>
         <button type="button" class="cat-tile" data-cat="design"><span class="cat-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.3 0 2-.8 2-1.8 0-1.2-1-1.6-1-2.7 0-1 .8-1.5 1.8-1.5H17a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><b>التصميم</b><small>مواقع وشعارات</small></button>
         <button type="button" class="cat-tile" data-cat="video"><span class="cat-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span><b>الفيديو</b><small>شرح متحرك ومونتاج</small></button>
-        <button type="button" class="cat-tile" data-cat="physics"><span class="cat-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="12" rx="9" ry="3.9"/><ellipse cx="12" cy="12" rx="9" ry="3.9" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.9" transform="rotate(-60 12 12)"/></svg></span><b>أبحاث الفيزياء</b><small>خمس أبحاث كاملة</small></button>
       </div>
       <p class="cat-lead cat-lead2">المزيد</p>
       <div class="cat-more"><button type="button" class="cm" data-page="pg-services">كل الخدمات</button><button type="button" class="cm" data-page="pg-work">نماذج مميزة</button><button type="button" class="cm" data-page="pg-pricing">الأسعار</button><button type="button" class="cm" data-page="pg-how">طريقة العمل</button><button type="button" class="cm" data-page="pg-faq">الأسئلة الشائعة</button><button type="button" class="cm" data-page="pg-contact">تواصل معنا</button></div>
@@ -119,7 +118,7 @@
         <button class="tab" data-f="study" role="tab" aria-selected="false"><span>العروض والمستندات</span></button>
         <button class="tab" data-f="design" role="tab" aria-selected="false"><span>التصميم</span></button>
         <button class="tab" data-f="video" role="tab" aria-selected="false"><span>الفيديو</span></button>
-        <button class="tab" data-f="physics" role="tab" aria-selected="false"><span>أبحاث الفيزياء</span></button>
+        <button class="tab" data-f="physics" role="tab" aria-selected="false"><span>أبحاث كلية علوم</span></button>
       </div></div>
       <p class="tab-status" id="tabStatus" aria-live="polite">كل الخدمات بأسعار معلنة وواضحة</p>
       <div class="cards">
@@ -660,7 +659,7 @@ if(location.hash==='#wheel'){history.replaceState(null,'',location.pathname+loca
 </script>
 <script>
 (function(){var p=document.getElementById('catPage');if(!p)return;
-var D={study:{t:'العروض والمستندات',d:'عروض تقديمية، أبحاث وملخصات، وسير ذاتية.'},design:{t:'التصميم',d:'مواقع بسيطة وتصميم الشعارات.'},video:{t:'الفيديو',d:'فيديوهات شرح متحركة ومونتاج الفيديو.'},physics:{t:'أبحاث الفيزياء',d:'خمس أبحاث فيزياء كاملة لكلية العلوم، كل بحث ملف PDF جاهز للفتح.'}};
+var D={study:{t:'العروض والمستندات',d:'عروض تقديمية، أبحاث وملخصات، وسير ذاتية.'},design:{t:'التصميم',d:'مواقع بسيطة وتصميم الشعارات.'},video:{t:'الفيديو',d:'فيديوهات شرح متحركة ومونتاج الفيديو.'}};
 var cur=null,last=null;
 function open(c,push){var dd=D[c];if(!dd)return;cur=c;last=document.activeElement;
  document.getElementById('cpTitle').textContent=dd.t;document.getElementById('cpDesc').textContent=dd.d;
