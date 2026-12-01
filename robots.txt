@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kyasr9482-wq.github.io/sitemap.xml
