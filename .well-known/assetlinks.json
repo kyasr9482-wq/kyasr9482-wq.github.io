@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.helixdesign.app",
+    "sha256_cert_fingerprints": ["9F:8E:20:4C:8E:00:3F:B1:4A:FD:F4:21:2F:47:04:BB:18:14:FD:E0:19:C8:6A:EE:60:52:BF:69:86:A1:56:E9"]
+  }
+}]
