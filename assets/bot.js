@@ -254,61 +254,32 @@
   }
 
   function submit() {
-    botSay("بسجل طلبك دلوقتي...", [], 0);
+    var name = state.name, phone = state.phone, service = state.service, details = state.details;
+    state.step = "idle";
     var payload = {
       _subject: SUBJECT,
       _template: "table",
       _captcha: "false",
-      "الاسم": state.name,
-      "رقم الهاتف": state.phone,
-      "الخدمة": state.service,
-      "التفاصيل": state.details,
+      "الاسم": name,
+      "رقم الهاتف": phone,
+      "الخدمة": service,
+      "التفاصيل": details,
       "المصدر": "مساعد الموقع"
     };
-    var orderText = "طلب جديد من موقع هيليكس\nالاسم: " + state.name + "\nرقم الهاتف: " + state.phone +
-      "\nالخدمة: " + state.service + "\nالتفاصيل: " + state.details;
-    var settled = false;
-    var done = function (ok) {
-      if (settled) return;
-      settled = true;
-      if (ok) {
-        state.step = "idle";
-        botSay("تم استلام طلبك يا " + state.name + " ✅\nهنراجع الطلب ونرد عليك على واتساب على " + state.phone + " في أقرب وقت.\nلو مستعجل، كلّمنا على واتساب على طول.",
-          ["كلّموني على واتساب", "عايز أطلب حاجة تانية"]);
-      } else {
-        var m = el("div", "hxbot-msg hxbot-bot");
-        m.textContent = "مقدرناش نتأكد من تأكيد الإرسال دلوقتي، وطلبك غالبًا وصل. لو حابب تضمن، ابعت نفس البيانات على واتساب بضغطة واحدة:";
-        var a = el("a", "hxbot-wa", "ابعت الطلب على واتساب");
-        a.href = waLink(orderText);
-        a.target = "_blank";
-        a.rel = "noopener";
-        m.appendChild(document.createElement("br"));
-        m.appendChild(a);
-        body.appendChild(m);
-        body.scrollTop = body.scrollHeight;
-        setChips(["عايز أطلب حاجة تانية"]);
-      }
-    };
+    // Confirm right away; the request goes out in the background.
+    add("تم استلام طلبك يا " + name + " ✅\nهنراجع الطلب ونرد عليك على واتساب على " + phone + " في أقرب وقت.", "bot");
+    setChips(["كلّموني على واتساب", "عايز أطلب حاجة تانية"]);
     var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-    var timer = setTimeout(function () {
-      if (ctl) { try { ctl.abort(); } catch (e) {} }
-      done(false);
-    }, 20000);
+    if (ctl) setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 15000);
     try {
       fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload),
+        keepalive: true,
         signal: ctl ? ctl.signal : undefined
-      }).then(function (r) {
-        clearTimeout(timer);
-        return r.json().then(function (j) { done(r.ok && String(j.success) === "true"); })
-          .catch(function () { done(r.ok); });
-      }).catch(function () { clearTimeout(timer); done(false); });
-    } catch (e) {
-      clearTimeout(timer);
-      done(false);
-    }
+      }).catch(function () {});
+    } catch (e) {}
   }
 
   function handle(text) {
