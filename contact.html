@@ -73,12 +73,17 @@ button:active{transform:scale(.985)}
   <h1>اطلب خدمتك من هيليكس</h1>
   <p class="sub">اكتب اللي محتاجه وموعد التسليم، وهنرجعلك على واتساب أو الإيميل.</p>
 
+  <!--
+    FormSubmit endpoint kept here, inactive, so it can be restored if the inbox is connected later.
+    To switch back: move the action/method back onto the form tag, remove novalidate-free JS handler
+    at the bottom of this file, and uncomment the hidden fields below.
   <form action="https://formsubmit.co/khaleddesigner02@gmail.com" method="POST" accept-charset="UTF-8">
     <input type="hidden" name="_subject" value="طلب جديد من موقع هيليكس">
     <input type="hidden" name="_next" value="https://kyasr9482-wq.github.io/">
     <input type="hidden" name="_template" value="table">
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
-
+  -->
+  <form id="orderForm" accept-charset="UTF-8">
     <label for="name">الاسم الكامل</label>
     <input id="name" name="الاسم" type="text" required autocomplete="name" placeholder="اكتب اسمك">
 
@@ -114,5 +119,25 @@ button:active{transform:scale(.985)}
 
   <p class="foot">© 2026 Helix Design &amp; Digital Services</p>
 </div>
+<script>
+(function(){
+  var WA = "201277324517";
+  var form = document.getElementById("orderForm");
+  if (!form) return;
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var val = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; };
+    var name = val("name"), phone = val("phone"), email = val("email"),
+        service = val("service"), msg = val("msg");
+    var lines = ["طلب جديد من موقع هيليكس", "الاسم: " + name, "رقم الهاتف: " + phone];
+    if (email) lines.push("البريد الإلكتروني: " + email);
+    lines.push("الخدمة: " + service);
+    lines.push("التفاصيل: " + msg);
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
+    var w = window.open(url, "_blank");
+    if (!w) window.location.href = url;
+  });
+})();
+</script>
 </body>
 </html>
