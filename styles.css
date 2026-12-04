@@ -1231,3 +1231,8 @@ body{font-size:17px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .seo-h2{font-size:23px;line-height:1.5;margin:38px 0 10px;color:#14161a}
 .seo-kw p{margin:0 0 10px;font-size:15.5px;line-height:1.95;color:#4a4643;max-width:70ch}
 .seo-en{direction:ltr;text-align:left;color:#7a736c;font-size:13px;letter-spacing:.02em;margin-top:14px!important}
+
+/* service page FAQs */
+.seo-faq{margin-top:34px}
+.seo-faq h3{font-size:17px;margin:22px 0 6px;color:#14161a}
+.seo-faq p{margin:0 0 10px;font-size:15px;line-height:1.9;color:#4a4643;max-width:72ch}
