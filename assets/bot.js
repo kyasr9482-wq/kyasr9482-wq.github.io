@@ -277,7 +277,7 @@
           ["كلّموني على واتساب", "عايز أطلب حاجة تانية"]);
       } else {
         var m = el("div", "hxbot-msg hxbot-bot");
-        m.textContent = "معلش، التسجيل من الموقع مش شغال دلوقتي. دوس هنا وابعت طلبك على واتساب على طول - كل بياناتك مكتوبة جاهزة.";
+        m.textContent = "مقدرناش نتأكد من تأكيد الإرسال دلوقتي، وطلبك غالبًا وصل. لو حابب تضمن، ابعت نفس البيانات على واتساب بضغطة واحدة:";
         var a = el("a", "hxbot-wa", "ابعت الطلب على واتساب");
         a.href = waLink(orderText);
         a.target = "_blank";
@@ -293,7 +293,7 @@
     var timer = setTimeout(function () {
       if (ctl) { try { ctl.abort(); } catch (e) {} }
       done(false);
-    }, 12000);
+    }, 20000);
     try {
       fetch(ENDPOINT, {
         method: "POST",
