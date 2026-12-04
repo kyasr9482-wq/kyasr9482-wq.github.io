@@ -1236,3 +1236,10 @@ body{font-size:17px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .seo-faq{margin-top:34px}
 .seo-faq h3{font-size:17px;margin:22px 0 6px;color:#14161a}
 .seo-faq p{margin:0 0 10px;font-size:15px;line-height:1.9;color:#4a4643;max-width:72ch}
+
+/* who we work with */
+.seo-who{margin-top:30px}
+.seo-who ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px;max-width:72ch}
+.seo-who li{position:relative;padding-inline-start:18px;font-size:15px;line-height:1.9;color:#4a4643}
+.seo-who li::before{content:"";position:absolute;inset-inline-start:0;top:12px;width:7px;height:7px;border-radius:50%;background:#f2a01a}
+.seo-who b{color:#14161a}
