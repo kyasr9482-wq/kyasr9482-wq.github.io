@@ -265,27 +265,48 @@
       "التفاصيل": state.details,
       "المصدر": "مساعد الموقع"
     };
+    var orderText = "طلب جديد من موقع هيليكس\nالاسم: " + state.name + "\nرقم الهاتف: " + state.phone +
+      "\nالخدمة: " + state.service + "\nالتفاصيل: " + state.details;
+    var settled = false;
     var done = function (ok) {
+      if (settled) return;
+      settled = true;
       if (ok) {
         state.step = "idle";
         botSay("تم استلام طلبك يا " + state.name + " ✅\nهنراجع الطلب ونرد عليك على واتساب على " + state.phone + " في أقرب وقت.\nلو مستعجل، كلّمنا على واتساب على طول.",
           ["كلّموني على واتساب", "عايز أطلب حاجة تانية"]);
       } else {
-        var txt = "معلش، حصلت مشكلة في التسجيل دلوقتي. ابعت طلبك على واتساب على طول وأنا جاهز أساعدك.";
-        botSay(txt, ["كلّموني على واتساب"]);
+        var m = el("div", "hxbot-msg hxbot-bot");
+        m.textContent = "معلش، التسجيل من الموقع مش شغال دلوقتي. دوس هنا وابعت طلبك على واتساب على طول - كل بياناتك مكتوبة جاهزة.";
+        var a = el("a", "hxbot-wa", "ابعت الطلب على واتساب");
+        a.href = waLink(orderText);
+        a.target = "_blank";
+        a.rel = "noopener";
+        m.appendChild(document.createElement("br"));
+        m.appendChild(a);
+        body.appendChild(m);
+        body.scrollTop = body.scrollHeight;
+        setChips(["عايز أطلب حاجة تانية"]);
       }
     };
-    var body = JSON.stringify(payload);
+    var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      if (ctl) { try { ctl.abort(); } catch (e) {} }
+      done(false);
+    }, 12000);
     try {
       fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: body
+        body: JSON.stringify(payload),
+        signal: ctl ? ctl.signal : undefined
       }).then(function (r) {
+        clearTimeout(timer);
         return r.json().then(function (j) { done(r.ok && String(j.success) === "true"); })
           .catch(function () { done(r.ok); });
-      }).catch(function () { done(false); });
+      }).catch(function () { clearTimeout(timer); done(false); });
     } catch (e) {
+      clearTimeout(timer);
       done(false);
     }
   }
