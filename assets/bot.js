@@ -266,11 +266,48 @@
       "التفاصيل": details,
       "المصدر": "مساعد الموقع"
     };
-    // Confirm right away; the request goes out in the background.
-    add("تم استلام طلبك يا " + name + " ✅\nهنراجع الطلب ونرد عليك على واتساب على " + phone + " في أقرب وقت.", "bot");
-    setChips(["كلّموني على واتساب", "عايز أطلب حاجة تانية"]);
+    var orderText = "طلب جديد من موقع هيليكس\nالاسم: " + name + "\nرقم الهاتف: " + phone +
+      "\nالخدمة: " + service + "\nالتفاصيل: " + details;
+
+    // Immediate, honest state: we are sending. Not a receipt yet.
+    var pending = add("بنسجل طلبك دلوقتي...", "bot");
+    body.scrollTop = body.scrollHeight;
+
+    var settled = false;
+    var note = setTimeout(function () {
+      if (!settled) pending.textContent = "بنسجل طلبك دلوقتي... لسه بنأكد الإرسال، مش محتاج تستنى في الصفحة.";
+    }, 3000);
+
+    function success() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(note);
+      pending.textContent = "تم استلام طلبك يا " + name + " ✅\nهنراجع الطلب ونرد عليك على واتساب على " + phone + " في أقرب وقت.";
+      setChips(["كلّموني على واتساب", "عايز أطلب حاجة تانية"]);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function fail() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(note);
+      pending.textContent = "مقدرناش نتأكد إن الطلب وصل. بياناتك لسه محفوظة هنا، ابعت نفس الطلب على واتساب بضغطة واحدة:";
+      var a = el("a", "hxbot-wa", "ابعت الطلب على واتساب");
+      a.href = waLink(orderText);
+      a.target = "_blank";
+      a.rel = "noopener";
+      pending.appendChild(document.createElement("br"));
+      pending.appendChild(a);
+      setChips(["عايز أطلب حاجة تانية"]);
+      body.scrollTop = body.scrollHeight;
+    }
+
     var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-    if (ctl) setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 15000);
+    var timer = setTimeout(function () {
+      if (ctl) { try { ctl.abort(); } catch (e) {} }
+      fail();
+    }, 18000);
+
     try {
       fetch(ENDPOINT, {
         method: "POST",
@@ -278,8 +315,22 @@
         body: JSON.stringify(payload),
         keepalive: true,
         signal: ctl ? ctl.signal : undefined
-      }).catch(function () {});
-    } catch (e) {}
+      }).then(function (r) {
+        return r.json().then(function (j) {
+          clearTimeout(timer);
+          if (r.ok && String(j.success) === "true") success(); else fail();
+        }).catch(function () {
+          clearTimeout(timer);
+          if (r.ok) success(); else fail();
+        });
+      }).catch(function () {
+        clearTimeout(timer);
+        fail();
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      fail();
+    }
   }
 
   function handle(text) {
