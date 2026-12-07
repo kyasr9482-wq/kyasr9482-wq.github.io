@@ -126,7 +126,7 @@ button:active{transform:scale(.985)}
 
   <p class="foot">© 2026 Helix Design &amp; Digital Services</p>
 </div>
-<script src="/assets/bot.js?v=70" defer></script>
+<script src="/assets/bot.js?v=71" defer></script>
 <script>
 (function () {
   var f = document.querySelector('form');
@@ -196,6 +196,13 @@ button:active{transform:scale(.985)}
         body: JSON.stringify(payload)
       }).then(function (r) {
         if (!r || !r.ok) throw new Error('send failed');
+        return r.text().then(function (body) {
+          var ack = true;
+          try { ack = String(JSON.parse(body).success) === 'true'; } catch (e) { ack = true; }
+          if (!ack) throw new Error('not acknowledged');
+          return true;
+        });
+      }).then(function () {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
