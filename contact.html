@@ -58,6 +58,12 @@ button:active{transform:scale(.985)}
 .wa:hover{border-color:var(--amber);color:var(--amber)}
 .foot{text-align:center;color:#767c92;font-size:12px;margin-top:26px}
 .hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.fail{display:none;margin-top:16px;padding:15px 16px 16px;border:1px solid rgba(255,185,56,.45);border-radius:16px;background:rgba(255,185,56,.08)}
+.fail.show{display:block}
+.fail p{font-size:14.5px;color:#f4ecd8;line-height:1.7}
+.fail .hint{font-size:13px;color:#c7c0ad;margin-top:6px}
+.fail a{display:block;margin-top:13px;text-align:center;text-decoration:none;font-weight:800;font-size:15px;
+  color:#1a1203;background:linear-gradient(135deg,#ffd37a,#ffb938 55%,#f29a1a);border-radius:13px;padding:14px}
 @media (max-width:420px){h1{font-size:25px}form{padding:20px 16px 22px}}
 </style>
 </head>
@@ -74,7 +80,7 @@ button:active{transform:scale(.985)}
   <h1>اطلب خدمتك من هيليكس</h1>
   <p class="sub">اكتب اللي محتاجه وموعد التسليم، وهنرجعلك على واتساب أو الإيميل.</p>
 
-  <form action="https://formsubmit.co/68ec5d532659eaa18a42339bc598d868" method="POST" accept-charset="UTF-8">
+  <form action="https://formsubmit.co/khaleddesigner02@gmail.com" method="POST" accept-charset="UTF-8">
     <input type="hidden" name="_subject" value="طلب جديد من موقع هيليكس">
     <input type="hidden" name="_next" value="https://kyasr9482-wq.github.io/thanks.html">
     <input type="hidden" name="_template" value="table">
@@ -107,6 +113,11 @@ button:active{transform:scale(.985)}
     <textarea id="msg" name="التفاصيل" required placeholder="اشرح اللي محتاجه والموعد اللي يناسبك"></textarea>
 
     <button type="submit">إرسال الطلب</button>
+    <div class="fail" id="failPanel" role="alert" aria-live="polite">
+      <p>مقدرناش نتأكد إن الطلب وصل. بياناتك لسه مكتوبة فوق في الصفحة، مش محتاج تعيد كتابتها.</p>
+      <p class="hint">ابعت نفس الطلب على واتساب بضغطة واحدة، وهنرد عليك من هناك.</p>
+      <a id="failWa" href="https://wa.me/201277324517">ابعت الطلب على واتساب</a>
+    </div>
     <p class="note">بياناتك تصل إلينا مباشرة ولا تُشارك مع أي جهة أخرى.</p>
 
     <div class="or">أو</div>
@@ -115,6 +126,97 @@ button:active{transform:scale(.985)}
 
   <p class="foot">© 2026 Helix Design &amp; Digital Services</p>
 </div>
-<script src="/assets/bot.js?v=69" defer></script>
+<script src="/assets/bot.js?v=70" defer></script>
+<script>
+(function () {
+  var f = document.querySelector('form');
+  if (!f || !window.fetch || !window.FormData) return;
+  var btn = f.querySelector('button[type="submit"]');
+  var panel = document.getElementById('failPanel');
+  var waLink = document.getElementById('failWa');
+  var action = f.getAttribute('action') || '';
+  if (action.indexOf('formsubmit.co/') < 0) return;
+  var ENDPOINT = action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+  var SENDING = 'بنسجل طلبك دلوقتي...';
+  var LABEL = btn.textContent;
+  var busy = false;
+
+  function v(name) {
+    var el = f.querySelector('[name="' + name + '"]');
+    return el ? (el.value || '').trim() : '';
+  }
+
+  function whatsappText() {
+    var lines = ['طلب من موقع هيليكس'];
+    if (v('الاسم')) lines.push('الاسم: ' + v('الاسم'));
+    if (v('رقم الهاتف')) lines.push('رقم الهاتف: ' + v('رقم الهاتف'));
+    if (v('الخدمة')) lines.push('الخدمة: ' + v('الخدمة'));
+    if (v('التفاصيل')) lines.push('التفاصيل: ' + v('التفاصيل'));
+    if (v('email')) lines.push('الإيميل: ' + v('email'));
+    return lines.join('\n');
+  }
+
+  function fail() {
+    busy = false;
+    btn.disabled = false;
+    btn.textContent = LABEL;
+    waLink.href = 'https://wa.me/201277324517?text=' + encodeURIComponent(whatsappText());
+    panel.className = 'fail show';
+    panel.scrollIntoView({ block: 'nearest' });
+  }
+
+  f.addEventListener('submit', function (e) {
+    if (f.getAttribute('data-native') === '1') return;
+    if (f.checkValidity && !f.checkValidity()) return;
+    if (busy) { e.preventDefault(); return; }
+    e.preventDefault();
+    busy = true;
+    try {
+      panel.className = 'fail';
+      btn.disabled = true;
+      btn.textContent = SENDING;
+      var payload = {
+        _subject: 'طلب جديد من موقع هيليكس',
+        _template: 'table',
+        'الاسم': v('الاسم'),
+        'رقم الهاتف': v('رقم الهاتف'),
+        'الخدمة': v('الخدمة'),
+        'التفاصيل': v('التفاصيل')
+      };
+      if (v('email')) payload.email = v('email');
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        fail();
+      }, 18000);
+      window.fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (!r || !r.ok) throw new Error('send failed');
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        window.location.href = '/thanks.html';
+      }).catch(function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        fail();
+      });
+    } catch (err) {
+      // anything unexpected: hand the form back to the browser's own submit
+      clearTimeout(0);
+      busy = false;
+      btn.disabled = false;
+      btn.textContent = LABEL;
+      f.setAttribute('data-native', '1');
+      f.submit();
+    }
+  });
+})();
+</script>
 </body>
 </html>

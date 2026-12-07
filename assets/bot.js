@@ -5,7 +5,7 @@
   window.__helixBotLoaded = true;
 
   var WA_NUM = "201277324517";
-  var ENDPOINT = "https://formsubmit.co/ajax/68ec5d532659eaa18a42339bc598d868";
+  var ENDPOINT = "https://formsubmit.co/ajax/khaleddesigner02@gmail.com";
   var SUBJECT = "طلب جديد من موقع هيليكس";
 
   var SERVICES = [
