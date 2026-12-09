@@ -135,7 +135,7 @@ button:active{transform:scale(.985)}
 <script>
 (function () {
   var f = document.querySelector('form');
-  if (!f || !window.fetch || !window.FormData) return;
+  if (!f || !window.fetch || !window.FormData || !window.Promise) return;
   var btn = f.querySelector('button[type="submit"]');
   var panel = document.getElementById('failPanel');
   var waLink = document.getElementById('failWa');
@@ -144,7 +144,10 @@ button:active{transform:scale(.985)}
   var hint = document.getElementById('failHint');
   var action = f.getAttribute('action') || '';
   if (action.indexOf('formsubmit.co/') < 0) return;
-  var ENDPOINT = action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+  var FORM_SUBMIT = action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+  var WEB3 = 'https://api.web3forms.com/submit';
+  var W3_KEY = 'fa804c59-f2bb-4401-8844-aad5e87029ed';
+  var SUBJECT = 'طلب جديد من موقع هيليكس';
   var SENDING = 'بنسجل طلبك دلوقتي...';
   var LABEL = btn.textContent;
   var busy = false;
@@ -184,6 +187,38 @@ button:active{transform:scale(.985)}
     panel.scrollIntoView({ block: 'nearest' });
   }
 
+  // One attempt against one provider. Resolves only when that provider acknowledges the send.
+  function send(url, payload, ms) {
+    return new window.Promise(function (resolve, reject) {
+      var done = false;
+      var t = setTimeout(function () {
+        if (done) return;
+        done = true;
+        reject(new Error('timeout'));
+      }, ms);
+      window.fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (!r || !r.ok) throw new Error('bad status');
+        return r.text();
+      }).then(function (body) {
+        var ok = false;
+        try { ok = String(JSON.parse(body).success) === 'true'; } catch (err) { ok = false; }
+        if (done) return;
+        done = true;
+        clearTimeout(t);
+        if (ok) { resolve(true); } else { reject(new Error('not acknowledged')); }
+      }).catch(function (err) {
+        if (done) return;
+        done = true;
+        clearTimeout(t);
+        reject(err);
+      });
+    });
+  }
+
   f.addEventListener('submit', function (e) {
     if (f.getAttribute('data-native') === '1') return;
     if (f.checkValidity && !f.checkValidity()) return;
@@ -195,44 +230,48 @@ button:active{transform:scale(.985)}
       note.className = 'sendnote show';
       btn.disabled = true;
       btn.textContent = SENDING;
-      var payload = {
-        _subject: 'طلب جديد من موقع هيليكس',
+      var w3 = {
+        access_key: W3_KEY,
+        subject: SUBJECT,
+        from_name: 'موقع هيليكس',
+        botcheck: false,
+        'الاسم': v('الاسم'),
+        'رقم الهاتف': v('رقم الهاتف'),
+        'الخدمة': v('الخدمة'),
+        'التفاصيل': v('التفاصيل')
+      };
+      var fs = {
+        _subject: SUBJECT,
         _template: 'table',
         'الاسم': v('الاسم'),
         'رقم الهاتف': v('رقم الهاتف'),
         'الخدمة': v('الخدمة'),
         'التفاصيل': v('التفاصيل')
       };
-      if (v('email')) payload.email = v('email');
+      if (v('email')) { w3.email = v('email'); fs.email = v('email'); }
       var settled = false;
-      var timer = setTimeout(function () {
+      var guard = setTimeout(function () {
         if (settled) return;
         settled = true;
         pending('slow');
-      }, 90000);
-      window.fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function (r) {
-        if (!r || !r.ok) throw new Error('send failed');
-        return r.text().then(function (body) {
-          var ack = true;
-          try { ack = String(JSON.parse(body).success) === 'true'; } catch (e) { ack = true; }
-          if (!ack) throw new Error('not acknowledged');
-          return true;
-        });
-      }).then(function () {
+      }, 95000);
+      function win() {
         if (settled) return;
         settled = true;
-        clearTimeout(timer);
+        clearTimeout(guard);
         window.location.href = '/thanks.html';
-      }).catch(function () {
+      }
+      function lose() {
         if (settled) return;
         settled = true;
-        clearTimeout(timer);
+        clearTimeout(guard);
         pending('error');
-      });
+      }
+      // Web3Forms first, FormSubmit as the second try, never a false failure.
+      send(WEB3, w3, 45000)
+        .then(win)
+        .catch(function () { return send(FORM_SUBMIT, fs, 45000).then(win); })
+        .catch(lose);
     } catch (err) {
       // anything unexpected: hand the form back to the browser's own submit
       clearTimeout(0);
