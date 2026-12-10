@@ -361,13 +361,13 @@
       if (settled) return;
       if (ctl) { try { ctl.abort(); } catch (e) {} }
       waiting("slow");
-    }, 95000);
+    }, 130000);
 
     try {
       // Web3Forms first, FormSubmit as the second try, never a false failure.
       post(WEB3, w3Payload, 45000)
         .then(success)
-        .catch(function () { return post(ENDPOINT, fsPayload, 45000).then(success); })
+        .catch(function () { return post(ENDPOINT, fsPayload, 75000).then(success); })
         .catch(function () { waiting("error"); });
     } catch (e) {
       waiting("error");

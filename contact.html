@@ -131,7 +131,7 @@ button:active{transform:scale(.985)}
 
   <p class="foot">© 2026 Helix Design &amp; Digital Services</p>
 </div>
-<script src="/assets/bot.js?v=74" defer></script>
+<script src="/assets/bot.js?v=75" defer></script>
 <script>
 (function () {
   var f = document.querySelector('form');
@@ -254,7 +254,7 @@ button:active{transform:scale(.985)}
         if (settled) return;
         settled = true;
         pending('slow');
-      }, 95000);
+      }, 130000);
       function win() {
         if (settled) return;
         settled = true;
@@ -270,7 +270,7 @@ button:active{transform:scale(.985)}
       // Web3Forms first, FormSubmit as the second try, never a false failure.
       send(WEB3, w3, 45000)
         .then(win)
-        .catch(function () { return send(FORM_SUBMIT, fs, 45000).then(win); })
+        .catch(function () { return send(FORM_SUBMIT, fs, 75000).then(win); })
         .catch(lose);
     } catch (err) {
       // anything unexpected: hand the form back to the browser's own submit
