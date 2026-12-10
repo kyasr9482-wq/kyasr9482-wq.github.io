@@ -48,7 +48,10 @@
     + ".hxbot-foot input:focus{outline:none;border-color:rgba(255,185,56,.6)}"
     + ".hxbot-send{background:linear-gradient(135deg,#ffb938,#f29a1a);border:0;border-radius:12px;color:#14161a;font-family:inherit;font-weight:800;font-size:14px;padding:0 16px;cursor:pointer}"
     + ".hxbot-wa{display:inline-block;margin-top:6px;color:#ffd27a;font-weight:800;text-decoration:underline}"
-    + "@media(max-width:420px){.hxbot{left:12px;bottom:12px}.hxbot-btn{padding:11px 15px;font-size:14px}}";
+    + "@media(max-width:420px){.hxbot{left:12px;bottom:12px}.hxbot-btn{padding:11px 15px;font-size:14px}}"
+    // Host pages style bare <button> elements (the contact page sets width:100%). Keep the widget controls at their own size.
+    + ".hxbot .hxbot-btn,.hxbot .hxbot-send,.hxbot .hxbot-x,.hxbot .hxbot-chip{width:auto;margin:0}"
+    + ".hxbot .hxbot-foot input{min-width:0}"
 
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
