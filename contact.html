@@ -119,9 +119,9 @@ button:active{transform:scale(.985)}
     <button type="submit">إرسال الطلب</button>
     <p class="sendnote" id="sendNote" role="status" aria-live="polite">بنسجل طلبك، متقفلش الصفحة.</p>
     <div class="fail waiting" id="failPanel" role="status" aria-live="polite">
-      <p id="failLead">الطلب اتبعت، ولسه بنستنى التأكيد.</p>
-      <p class="hint" id="failHint">بياناتك لسه مكتوبة فوق، متكتبهاش تاني. لو مستعجل، أكّد على واتساب.</p>
-      <a id="failWa" href="https://wa.me/201277324517">تأكيد على واتساب</a>
+      <p id="failLead">لسه بنستنى تأكيد استلام الطلب.</p>
+      <p class="hint" id="failHint">مش محتاج تعيد الإرسال. لو عايز تطمن، كلّمنا على واتساب.</p>
+      <a id="failWa" href="https://wa.me/201277324517">كلّمنا على واتساب</a>
     </div>
     <p class="note">بياناتك تصل إلينا مباشرة ولا تُشارك مع أي جهة أخرى.</p>
 
@@ -131,7 +131,7 @@ button:active{transform:scale(.985)}
 
   <p class="foot">© 2026 Helix Design &amp; Digital Services</p>
 </div>
-<script src="/assets/bot.js?v=76" defer></script>
+<script src="/assets/bot.js?v=77" defer></script>
 <script>
 (function () {
   var f = document.querySelector('form');
@@ -171,15 +171,15 @@ button:active{transform:scale(.985)}
   // Never tell the visitor it failed: show a waiting state and offer WhatsApp as a second option.
   function pending(kind) {
     btn.disabled = true;
-    btn.textContent = kind === 'slow' ? 'الطلب اتبعت' : 'محتاج تأكيد';
+    btn.textContent = kind === 'slow' ? 'بنستنى التأكيد' : 'التأكيد لسه مجاش';
     note.className = 'sendnote';
     waLink.href = 'https://wa.me/201277324517?text=' + encodeURIComponent(whatsappText());
     if (kind === 'slow') {
-      lead.textContent = 'الطلب اتبعت، ولسه بنستنى التأكيد. غالبًا وصل، وممكن ياخد دقيقة أو دقيقتين.';
-      hint.textContent = 'مش محتاج تعيد الإرسال ولا تقفل الصفحة. لو عايز تطمن إن الطلب وصل، كلّمنا على واتساب.';
+      lead.textContent = 'لسه بنستنى تأكيد استلام الطلب.';
+      hint.textContent = 'مش محتاج تعيد الإرسال. لو عايز تطمن، كلّمنا على واتساب.';
       waLink.textContent = 'كلّمنا على واتساب';
     } else {
-      lead.textContent = 'لسه مش متأكدين إن الطلب وصل.';
+      lead.textContent = 'التأكيد لسه مجاش، ومش معانا دليل إن الطلب وصل.';
       hint.textContent = 'مش محتاج تعيد الإرسال. لو عايز تطمن، كلّمنا على واتساب وهنراجعه معاك.';
       waLink.textContent = 'كلّمنا على واتساب';
     }
