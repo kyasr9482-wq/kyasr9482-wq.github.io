@@ -131,7 +131,7 @@ button:active{transform:scale(.985)}
 
   <p class="foot">© 2026 Helix Design &amp; Digital Services</p>
 </div>
-<script src="/assets/bot.js?v=75" defer></script>
+<script src="/assets/bot.js?v=76" defer></script>
 <script>
 (function () {
   var f = document.querySelector('form');
@@ -175,13 +175,13 @@ button:active{transform:scale(.985)}
     note.className = 'sendnote';
     waLink.href = 'https://wa.me/201277324517?text=' + encodeURIComponent(whatsappText());
     if (kind === 'slow') {
-      lead.textContent = 'الطلب اتبعت، ولسه بنستنى التأكيد. غالبًا وصل، وممكن ياخد دقيقة.';
-      hint.textContent = 'بياناتك لسه مكتوبة فوق، متكتبهاش تاني. لو مستعجل، أكّد على واتساب.';
-      waLink.textContent = 'تأكيد على واتساب';
+      lead.textContent = 'الطلب اتبعت، ولسه بنستنى التأكيد. غالبًا وصل، وممكن ياخد دقيقة أو دقيقتين.';
+      hint.textContent = 'مش محتاج تعيد الإرسال ولا تقفل الصفحة. لو عايز تطمن إن الطلب وصل، كلّمنا على واتساب.';
+      waLink.textContent = 'كلّمنا على واتساب';
     } else {
       lead.textContent = 'لسه مش متأكدين إن الطلب وصل.';
-      hint.textContent = 'بياناتك لسه مكتوبة فوق، متكتبهاش تاني. لو محتاج رد مضمون، ابعت نفس التفاصيل على واتساب.';
-      waLink.textContent = 'ابعت التفاصيل على واتساب';
+      hint.textContent = 'مش محتاج تعيد الإرسال. لو عايز تطمن، كلّمنا على واتساب وهنراجعه معاك.';
+      waLink.textContent = 'كلّمنا على واتساب';
     }
     panel.className = 'fail waiting show';
     panel.scrollIntoView({ block: 'nearest' });
@@ -254,7 +254,7 @@ button:active{transform:scale(.985)}
         if (settled) return;
         settled = true;
         pending('slow');
-      }, 130000);
+      }, 180000);
       function win() {
         if (settled) return;
         settled = true;
@@ -270,7 +270,7 @@ button:active{transform:scale(.985)}
       // Web3Forms first, FormSubmit as the second try, never a false failure.
       send(WEB3, w3, 45000)
         .then(win)
-        .catch(function () { return send(FORM_SUBMIT, fs, 75000).then(win); })
+        .catch(function () { return send(FORM_SUBMIT, fs, 120000).then(win); })
         .catch(lose);
     } catch (err) {
       // anything unexpected: hand the form back to the browser's own submit

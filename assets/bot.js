@@ -309,9 +309,9 @@
       clearTimeout(note);
       clearTimeout(guard);
       pending.textContent = kind === "slow"
-        ? "الطلب اتبعت، ولسه بنستنى التأكيد. غالبًا وصل، وممكن ياخد دقيقة. بياناتك لسه محفوظة هنا، ولو مستعجل ابعت نفس الطلب على واتساب:"
-        : "لسه مش متأكدين إن الطلب وصل. بياناتك لسه محفوظة هنا، ولو محتاج رد مضمون ابعت نفس الطلب على واتساب:";
-      var a = el("a", "hxbot-wa", "ابعت الطلب على واتساب");
+        ? "الطلب اتبعت، ولسه بنستنى التأكيد. غالبًا وصل، وممكن ياخد دقيقة أو دقيقتين. مش محتاج تعيد الإرسال، ولو عايز تطمن إن الطلب وصل كلّمنا على واتساب:"
+        : "لسه مش متأكدين إن الطلب وصل. مش محتاج تعيد الإرسال، ولو عايز تطمن كلّمنا على واتساب:";
+      var a = el("a", "hxbot-wa", "كلّمنا على واتساب");
       a.href = waLink(orderText);
       a.target = "_blank";
       a.rel = "noopener";
@@ -361,13 +361,13 @@
       if (settled) return;
       if (ctl) { try { ctl.abort(); } catch (e) {} }
       waiting("slow");
-    }, 130000);
+    }, 180000);
 
     try {
       // Web3Forms first, FormSubmit as the second try, never a false failure.
       post(WEB3, w3Payload, 45000)
         .then(success)
-        .catch(function () { return post(ENDPOINT, fsPayload, 75000).then(success); })
+        .catch(function () { return post(ENDPOINT, fsPayload, 120000).then(success); })
         .catch(function () { waiting("error"); });
     } catch (e) {
       waiting("error");
