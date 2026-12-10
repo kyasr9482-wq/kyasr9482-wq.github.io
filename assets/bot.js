@@ -6,6 +6,8 @@
 
   var WA_NUM = "201277324517";
   var ENDPOINT = "https://formsubmit.co/ajax/khaleddesigner02@gmail.com";
+  var WEB3 = "https://api.web3forms.com/submit";
+  var W3_KEY = "fa804c59-f2bb-4401-8844-aad5e87029ed";
   var SUBJECT = "طلب جديد من موقع هيليكس";
 
   var SERVICES = [
@@ -256,10 +258,21 @@
   function submit() {
     var name = state.name, phone = state.phone, service = state.service, details = state.details;
     state.step = "idle";
-    var payload = {
+    var fsPayload = {
       _subject: SUBJECT,
       _template: "table",
       _captcha: "false",
+      "الاسم": name,
+      "رقم الهاتف": phone,
+      "الخدمة": service,
+      "التفاصيل": details,
+      "المصدر": "مساعد الموقع"
+    };
+    var w3Payload = {
+      access_key: W3_KEY,
+      subject: SUBJECT,
+      from_name: "موقع هيليكس",
+      botcheck: false,
       "الاسم": name,
       "رقم الهاتف": phone,
       "الخدمة": service,
@@ -282,16 +295,22 @@
       if (settled) return;
       settled = true;
       clearTimeout(note);
+      clearTimeout(guard);
       pending.textContent = "تم استلام طلبك يا " + name + " ✅\nهنراجع الطلب ونرد عليك على واتساب على " + phone + " في أقرب وقت.";
       setChips(["كلّموني على واتساب", "عايز أطلب حاجة تانية"]);
       body.scrollTop = body.scrollHeight;
     }
 
-    function fail() {
+    // The request is either still in flight or already accepted by a provider.
+    // Never tell the visitor it failed: say we are still waiting, and keep WhatsApp as a second option.
+    function waiting(kind) {
       if (settled) return;
       settled = true;
       clearTimeout(note);
-      pending.textContent = "مقدرناش نتأكد إن الطلب وصل. بياناتك لسه محفوظة هنا، ابعت نفس الطلب على واتساب بضغطة واحدة:";
+      clearTimeout(guard);
+      pending.textContent = kind === "slow"
+        ? "الطلب اتبعت، ولسه بنستنى التأكيد. غالبًا وصل، وممكن ياخد دقيقة. بياناتك لسه محفوظة هنا، ولو مستعجل ابعت نفس الطلب على واتساب:"
+        : "لسه مش متأكدين إن الطلب وصل. بياناتك لسه محفوظة هنا، ولو محتاج رد مضمون ابعت نفس الطلب على واتساب:";
       var a = el("a", "hxbot-wa", "ابعت الطلب على واتساب");
       a.href = waLink(orderText);
       a.target = "_blank";
@@ -303,33 +322,55 @@
     }
 
     var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-    var timer = setTimeout(function () {
+    var signal = ctl ? ctl.signal : undefined;
+
+    // One attempt against one provider. Resolves only when that provider acknowledges the send.
+    function post(url, payload, ms) {
+      return new Promise(function (resolve, reject) {
+        var done = false;
+        var t = setTimeout(function () {
+          if (done) return;
+          done = true;
+          reject(new Error("timeout"));
+        }, ms);
+        fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true,
+          signal: signal
+        }).then(function (r) {
+          return r.text().then(function (txt) {
+            var ok = false;
+            try { ok = String(JSON.parse(txt).success) === "true"; } catch (err) { ok = false; }
+            if (done) return;
+            done = true;
+            clearTimeout(t);
+            if (r.ok && ok) { resolve(true); } else { reject(new Error("not acknowledged")); }
+          });
+        }).catch(function (err) {
+          if (done) return;
+          done = true;
+          clearTimeout(t);
+          reject(err);
+        });
+      });
+    }
+
+    var guard = setTimeout(function () {
+      if (settled) return;
       if (ctl) { try { ctl.abort(); } catch (e) {} }
-      fail();
-    }, 18000);
+      waiting("slow");
+    }, 95000);
 
     try {
-      fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload),
-        keepalive: true,
-        signal: ctl ? ctl.signal : undefined
-      }).then(function (r) {
-        return r.json().then(function (j) {
-          clearTimeout(timer);
-          if (r.ok && String(j.success) === "true") success(); else fail();
-        }).catch(function () {
-          clearTimeout(timer);
-          if (r.ok) success(); else fail();
-        });
-      }).catch(function () {
-        clearTimeout(timer);
-        fail();
-      });
+      // Web3Forms first, FormSubmit as the second try, never a false failure.
+      post(WEB3, w3Payload, 45000)
+        .then(success)
+        .catch(function () { return post(ENDPOINT, fsPayload, 45000).then(success); })
+        .catch(function () { waiting("error"); });
     } catch (e) {
-      clearTimeout(timer);
-      fail();
+      waiting("error");
     }
   }
 
